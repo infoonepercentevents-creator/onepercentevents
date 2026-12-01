@@ -13,7 +13,7 @@ var ONEPERCENT = {
       // "soon"     = buttons say "Get notified" and open notifyUrl (Instagram)
       status: "soon",
       notifyUrl: "https://instagram.com/onepercentevents.in",
-      waitlistUrl: "/events/new-year-run-2027.html#join",
+      waitlistUrl: "/new-year-run-2027.html#join",
       // Paste your Razorpay page link between the quotes when approved:
       paymentUrl: "",
       // Run submission form link, added before 31 Dec:
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (s === "closed") { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); el.style.opacity = ".55"; el.style.pointerEvents = "none"; return; }
     if (s === "open" && !ev.paymentUrl) { s = "waitlist"; el.textContent = labels.waitlist[0]; }
     var url = s === "open" ? ev.paymentUrl : (s === "soon" ? ev.notifyUrl : ev.waitlistUrl);
-    if (location.pathname.indexOf("/events/new-year-run-2027") !== -1 && url.indexOf("#") !== -1) url = url.slice(url.indexOf("#"));
+    if (location.pathname.indexOf("new-year-run-2027") !== -1 && url.indexOf("#") !== -1) url = url.slice(url.indexOf("#"));
     el.href = url;
     if (/^https?:/.test(url)) { el.target = "_blank"; el.rel = "noopener"; }
   });
