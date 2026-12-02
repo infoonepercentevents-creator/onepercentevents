@@ -46,6 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (location.pathname.indexOf("new-year-run-2027") !== -1 && url.indexOf("#") !== -1) url = url.slice(url.indexOf("#"));
     el.href = url;
     if (/^https?:/.test(url)) { el.target = "_blank"; el.rel = "noopener"; }
+    el.addEventListener("click", function () {
+      if (typeof gtag === "function") gtag("event", s === "open" ? "register_click" : "cta_click", { event_name_id: el.dataset.event, cta_status: s, cta_text: el.textContent });
+    });
   });
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

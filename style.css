@@ -67,7 +67,7 @@ section{padding:96px 0}
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
 /* levels */
-.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .level{border:1.5px solid var(--blush);border-radius:4px;padding:28px 24px;display:flex;flex-direction:column}
 .level .dist{font-family:var(--display);font-weight:700;font-size:48px;line-height:1;color:var(--pink)}
 .level .name{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin:12px 0 8px}
@@ -75,7 +75,7 @@ section{padding:96px 0}
 .level.elite{background:var(--plum);border-color:var(--plum);color:var(--white)}
 .level.elite .dist{color:var(--lime)}
 .level.elite p{color:#E9C9D8}
-@media (max-width:900px){.levels{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.levels{grid-template-columns:1fr 1fr}.level.elite{grid-column:1/-1}}
 
 /* pricing */
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
@@ -333,6 +333,7 @@ a,button,summary{-webkit-tap-highlight-color:rgba(255,46,136,.15)}
 
   .levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .level{padding:20px 16px}
+  .level.elite{grid-column:1/-1}
   .level .dist{font-size:36px}
   .level .name{font-size:11px;letter-spacing:.16em}
   .prices{margin-top:32px;gap:16px}
