@@ -85,11 +85,19 @@
       <div class="level"><div class="dist">21K</div><div class="name">Elite Member</div><p>Only a few go this far.</p></div>
       <div class="level elite"><div class="dist">42K</div><div class="name">Legend</div><p>The 1% of the 1%.</p></div>
     </div>
+    <div class="codebox" id="code" data-codes="new-year-run-2027">
+      <label for="codeInput">Have a creator code?</label>
+      <div class="coderow">
+        <input id="codeInput" type="text" placeholder="e.g. VISHAL100" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button type="button" class="btn btn-plum" id="codeApply">Apply</button>
+      </div>
+      <p class="codemsg" id="codeMsg" aria-live="polite">Got a code from a creator? Enter it for ₹100 off medal entries or ₹50 off certificate entries.</p>
+    </div>
     <div class="prices">
       <div class="price featured">
         <p class="label">Medal + certificate</p>
-        <p class="amount">₹699<s>₹899</s></p>
-        <p class="note">Early-bird price until 15 December. ₹899 after.</p>
+        <p class="amount" id="amtMedal">₹699<s>₹899</s></p>
+        <p class="note">Early-bird price until 20 December. ₹899 after.</p>
         <ul>
           <li>One Percent Events finisher medal, shipped to your home</li>
           <li>Personalised membership certificate with your time</li>
@@ -100,7 +108,7 @@
       </div>
       <div class="price">
         <p class="label">Certificate only</p>
-        <p class="amount">₹299</p>
+        <p class="amount" id="amtEcert">₹299</p>
         <p class="note">For members anywhere, including outside India.</p>
         <ul>
           <li>Personalised e-certificate with your time</li>
@@ -151,7 +159,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow" style="color:#C8115F">Key dates</p><h2>The door is open for 15 days</h2><p>Early-bird price ends 15 December. Registrations close 9 January, 11:59 PM.</p></div>
+    <div class="section-head"><p class="eyebrow" style="color:#C8115F">Key dates</p><h2>The door is open for 15 days</h2><p>Early-bird price ends 20 December. Registrations close 9 January, 11:59 PM.</p></div>
     <ol class="timeline">
       <li><b>31 Dec</b><span>The door opens</span></li>
       <li><b>14 Jan</b><span>The door closes</span></li>

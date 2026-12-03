@@ -16,6 +16,13 @@ var ONEPERCENT = {
       waitlistUrl: "/new-year-run-2027.html#join",
       // Paste your Razorpay page link between the quotes when approved:
       paymentUrl: "",
+      // Creator codes. Each code points to that creator's discounted payment page (paste the link when it's ready).
+      codes: {
+        "VISHAL100": "",
+        "SUMIT100": "",
+        "MANALI100": "",
+        "NITESH100": ""
+      },
       // Run submission form link, added before 31 Dec:
       submitRunUrl: ""
     }
@@ -96,4 +103,48 @@ document.addEventListener("DOMContentLoaded", function () {
       targets.forEach(function (t) { io.observe(t); });
     }
   }
+});
+
+/* ---------- creator codes ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.querySelector("[data-codes]");
+  if (!box) return;
+  var ev = (ONEPERCENT.events || {})[box.getAttribute("data-codes")] || {};
+  var codes = ev.codes || {};
+  var input = document.getElementById("codeInput"), btn = document.getElementById("codeApply"), msg = document.getElementById("codeMsg");
+  var amtM = document.getElementById("amtMedal"), amtE = document.getElementById("amtEcert");
+  var early = Date.now() < Date.parse("2026-12-21T00:00:00+05:30");
+  var medal = early ? 699 : 899;
+  function reset() {
+    amtM.innerHTML = early ? "₹699<s>₹899</s>" : "₹899";
+    amtE.innerHTML = "₹299";
+    box.classList.remove("ok", "bad");
+  }
+  function apply(raw, quiet) {
+    var code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!code) return;
+    if (!Object.prototype.hasOwnProperty.call(codes, code)) {
+      reset(); box.classList.add("bad");
+      msg.textContent = "Code not found. Check the spelling, or register at the regular price.";
+      return;
+    }
+    box.classList.remove("bad"); box.classList.add("ok");
+    input.value = code;
+    amtM.innerHTML = "₹" + (medal - 100) + "<s>₹" + medal + "</s>";
+    amtE.innerHTML = "₹249<s>₹299</s>";
+    msg.innerHTML = "<b>" + code + " applied.</b> ₹100 off medal entries, ₹50 off certificate entries.";
+    var url = codes[code];
+    if (url) {
+      document.querySelectorAll(".prices [data-event]").forEach(function (a) {
+        if (/^Register/.test(a.textContent)) a.href = url;
+      });
+    }
+    try { sessionStorage.setItem("opCode", code); } catch (e) {}
+    if (!quiet && typeof gtag === "function") gtag("event", "code_applied", { code: code });
+  }
+  btn.addEventListener("click", function () { apply(input.value); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(input.value); } });
+  var q = new URLSearchParams(location.search).get("code"), saved = null;
+  try { saved = sessionStorage.getItem("opCode"); } catch (e) {}
+  if (q || saved) apply(q || saved, true);
 });
