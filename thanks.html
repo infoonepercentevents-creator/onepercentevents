@@ -131,7 +131,7 @@
   var p=new URLSearchParams(location.search);
   var id=p.get("razorpay_payment_id")||p.get("payment_id");
   if(id){var el=document.getElementById("pid");el.textContent="Payment ID: "+id;el.hidden=false;}
-  try{var ev=ONEPERCENT.events["new-year-run-2027"];if(ev&&ev.communityUrl){var c=document.getElementById("community");c.href=ev.communityUrl;c.textContent="Join the runners' WhatsApp community";}}catch(e){}
+  var cu="https://chat.whatsapp.com/KBjylmgobBS7BdufW9qjnb";try{var ev=ONEPERCENT.events["new-year-run-2027"];if(ev&&ev.communityUrl)cu=ev.communityUrl;}catch(e){}var c=document.getElementById("community");c.href=cu;c.textContent="Join our WhatsApp community";
   var msg="I just signed up for the New Year Run 2027 by One Percent Events. Walk or run 3K to 42K, anywhere, 31 Dec to 14 Jan. Join me: https://onepercentevents.in/events/new-year-run-2027.html";
   var wa="https://wa.me/?text="+encodeURIComponent(msg);
   ["shareBtn","shareBtn2"].forEach(function(i){var b=document.getElementById(i);b.href=wa;b.target="_blank";b.rel="noopener";});
