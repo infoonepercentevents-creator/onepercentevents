@@ -5,17 +5,45 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PHZJVFT74N');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>You're on the list · One Percent Events</title>
-<meta name="description" content="Thanks for joining One Percent Events waitlist.">
+<title>You're in · New Year Run 2027 · One Percent Events</title>
+<meta name="description" content="Your New Year Run 2027 registration is received.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FF2E88">
-<meta property="og:title" content="You're on the list · One Percent Events">
-<meta property="og:description" content="Thanks for joining One Percent Events waitlist.">
+<meta property="og:title" content="You're in · New Year Run 2027 · One Percent Events">
+<meta property="og:description" content="Your New Year Run 2027 registration is received.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23FF2E88'/%3E%3Cg transform='translate(100 100) scale(1.05) translate(-110 -103)'%3E%3Cpath d='M116.73 58.89 A26 26 0 1 1 103.27 58.89' fill='none' stroke='white' stroke-width='15'/%3E%3Cpolygon points='76.5,84 91.5,84 91.5,140 76.5,156' fill='white'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
+<style>
+.ty{background:var(--pink);color:#fff;padding:72px 0 64px}
+.ty h1{font-size:clamp(48px,8vw,96px);line-height:.95;margin:0 0 20px}
+.ty .lead{font-size:20px;max-width:620px;margin:0 0 12px}
+.ty .pid{font-size:14px;opacity:.85;margin:0 0 28px}
+.ty .actions{display:flex;flex-wrap:wrap;gap:12px}
+.note24{display:flex;gap:14px;align-items:flex-start;background:#fff;color:var(--plum);border-radius:6px;padding:18px 20px;max-width:620px;margin:8px 0 28px}
+.note24 b{font-family:var(--display)}
+.note24 .ic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:700}
+.next{padding:72px 0}
+.next h2{font-size:clamp(30px,4vw,44px)}
+.tl{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px;max-width:760px}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:20px;border:1.5px solid var(--blush);border-radius:6px;padding:22px 24px}
+.tl .when{font-family:var(--display);font-weight:700;color:var(--pink);font-size:15px;letter-spacing:.04em}
+.tl h3{font-size:19px;margin:0 0 6px}
+.tl p{margin:0;color:var(--plum-muted);font-size:15px}
+.tl li.hi{background:var(--plum);border-color:var(--plum);color:#fff}
+.tl li.hi p{color:#E9C9D8}.tl li.hi .when{color:var(--lime)}
+.share{background:var(--blush);padding:56px 0}
+.share .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.share h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px}
+.share p{margin:0;color:var(--plum-muted)}
+.btn-plum{background:var(--plum);color:#fff}
+.btn-line-plum{border-color:var(--plum);color:var(--plum)}
+.help{padding:40px 0 64px;color:var(--plum-muted);font-size:15px}
+@media (max-width:560px){.tl li{grid-template-columns:1fr;gap:6px}.ty{padding:48px 0}}
+</style>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -37,19 +65,41 @@
   <p class="small">Instagram <a href="https://instagram.com/onepercentevents.in" target="_blank" rel="noopener">@onepercentevents.in</a></p>
 </div>
 <main>
-<section class="hero" style="padding:0">
-  <div class="wrap" style="grid-template-columns:1fr">
-    <div>
-      <span class="status">You're on the list</span>
-      <h1>The door opens soon.</h1>
-      <p class="lead">Thanks for joining the waitlist. We'll send your registration link on WhatsApp and email as soon as membership opens, at the early-bird price.</p>
-      <div class="actions">
-        <a class="btn btn-white" href="https://instagram.com/onepercentevents.in" target="_blank" rel="noopener">Follow @onepercentevents.in</a>
-        <a class="btn btn-line" href="events/new-year-run-2027.html">Back to the challenge</a>
-      </div>
+<section class="ty">
+  <div class="wrap">
+    <span class="status">Payment received</span>
+    <h1>You're in.</h1>
+    <p class="lead">Welcome to the New Year Run 2027. You've taken the first step. Finish the run and you'll be one step closer to the 1%.</p>
+    <p class="pid" id="pid" hidden></p>
+    <div class="note24"><span class="ic">✓</span><div><b>Your entry confirmation comes within 24 hours</b><br>on email and WhatsApp, with your distance and everything you need. Your Razorpay payment receipt is already in your inbox.</div></div>
+    <div class="actions">
+      <a class="btn btn-white" id="community" href="https://instagram.com/onepercentevents.in" target="_blank" rel="noopener">Follow @onepercentevents.in</a>
+      <a class="btn btn-line" id="shareBtn" href="#">Invite a friend</a>
     </div>
   </div>
 </section>
+
+<section class="next">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--pink)">What happens next</p>
+    <h2>Your road to the finish.</h2>
+    <ol class="tl">
+      <li><span class="when">Within 24 hrs</span><div><h3>Entry confirmation</h3><p>Check your email and WhatsApp. Can't find it? Look in spam or promotions.</p></div></li>
+      <li><span class="when">31 Dec – 14 Jan</span><div><h3>Run or walk your distance</h3><p>Anywhere, any time. Record it on any app (Strava, Google Fit, Nike Run Club, Garmin and others) so you can share the activity link. Running on a treadmill? A clear photo or screenshot of the treadmill display works.</p></div></li>
+      <li class="hi"><span class="when">By 16 Jan</span><div><h3>Submit your proof + shipping address</h3><p>One short form: your workout activity link (a screenshot only for treadmill runs), and for medal entries, your full shipping address. We'll send you the form link. No address is needed until then.</p></div></li>
+      <li><span class="when">After review</span><div><h3>Your e-certificate and medal</h3><p>E-certificates arrive by email. Medals are shipped to the address you gave. Please record an unboxing video when you open your parcel.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="share">
+  <div class="wrap">
+    <div><h2>Don't run it alone.</h2><p>Bring a friend into the New Year Run 2027.</p></div>
+    <a class="btn btn-plum" id="shareBtn2" href="#">Share on WhatsApp</a>
+  </div>
+</section>
+
+<div class="wrap help">Questions? Email <a href="mailto:info.onepercentevents@gmail.com">info.onepercentevents@gmail.com</a> or DM us on Instagram <a href="https://instagram.com/onepercentevents.in" target="_blank" rel="noopener">@onepercentevents.in</a>. Please mention the email or phone number you paid with.</div>
 </main>
 <footer class="site-foot"><div class="wrap">
   <div class="cols">
@@ -76,5 +126,17 @@
   </div>
   <div class="fine"><span>© <span id="year">2026</span> One Percent Events. All rights reserved.</span><span>#OnePercentEvents</span></div>
 </div></footer>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var id=p.get("razorpay_payment_id")||p.get("payment_id");
+  if(id){var el=document.getElementById("pid");el.textContent="Payment ID: "+id;el.hidden=false;}
+  try{var ev=ONEPERCENT.events["new-year-run-2027"];if(ev&&ev.communityUrl){var c=document.getElementById("community");c.href=ev.communityUrl;c.textContent="Join the runners' WhatsApp community";}}catch(e){}
+  var msg="I just signed up for the New Year Run 2027 by One Percent Events. Walk or run 3K to 42K, anywhere, 31 Dec to 14 Jan. Join me: https://onepercentevents.in/events/new-year-run-2027.html";
+  var wa="https://wa.me/?text="+encodeURIComponent(msg);
+  ["shareBtn","shareBtn2"].forEach(function(i){var b=document.getElementById(i);b.href=wa;b.target="_blank";b.rel="noopener";});
+  if(typeof gtag==="function")gtag("event","purchase",{transaction_id:id||undefined,currency:"INR",items:[{item_name:"New Year Run 2027"}]});
+})();
+</script>
 </body>
 </html>
