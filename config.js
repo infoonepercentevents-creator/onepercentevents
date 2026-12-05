@@ -16,7 +16,8 @@ var ONEPERCENT = {
     { name: "Anirudha Mane", handle: "_.anirudha7._", code: "ANIRUDHA100",  bio: "", photo: "anirudha.jpg", show: true },
     { name: "Vrinda Malhotra", handle: "unfiltered_.vrinda", code: "VRINDA100", bio: "", photo: "vrinda.jpg", show: true },
     { name: "Guruprasad S",  handle: "endurance.guru", code: "GURU100", bio: "", photo: "guru.jpg", show: true },
-    { name: "Sunder Singh Bora", handle: "mindovermiles_100", code: "BORA100", bio: "", photo: "bora.jpg", show: true }
+    { name: "Sunder Singh Bora", handle: "mindovermiles_100", code: "BORA100", bio: "", photo: "bora.jpg", show: true },
+    { name: "Gopal Rajpurohit", handle: "gr.fitne_ss", code: "GR100", bio: "", photo: "gopal.jpg", show: true }
   ],
 
   /* One block per event. The name in quotes must match the event page. */
@@ -39,7 +40,8 @@ var ONEPERCENT = {
         "ANIRUDHA100": "https://rzp.io/rzp/nyr27-anirudha100",
         "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100",
         "GURU100": "https://rzp.io/rzp/nyr27-guru100",
-        "BORA100": "https://rzp.io/rzp/nyr27-bora100"
+        "BORA100": "https://rzp.io/rzp/nyr27-bora100",
+        "GR100": "https://rzp.io/rzp/nyr27-gr100"
         // Add more like this once a creator's Razorpay page is live:
         // "NITESH100": "https://rzp.io/rzp/nyr27-nitesh100",
       },
