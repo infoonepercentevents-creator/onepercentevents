@@ -4,6 +4,21 @@
    ============================================================ */
 var ONEPERCENT = {
 
+
+  /* Creators shown on the website (homepage and event page).
+     show: true shows the card. photo: put a square image in the same folder
+     (for example "vishal.jpg") and write its name here, or leave "" for initials. */
+  creators: [
+    { name: "Vishal Seth",   handle: "runfitevolve",  code: "VISHAL100",    bio: "", photo: "vishal.jpg", show: true },
+    { name: "Manali Kumari", handle: "lift.momentum", code: "MANALI100",    bio: "", photo: "manali.jpg", show: true },
+    { name: "Neel Pahuja",   handle: "neelcoaches",   code: "STRAVAMAXING", bio: "", photo: "", show: false },
+    { name: "Nitesh Gohar",  handle: "niteshgohar16", code: "NITESH100",    bio: "", photo: "", show: false },
+    { name: "Anirudha Mane", handle: "_.anirudha7._", code: "ANIRUDHA100",  bio: "", photo: "anirudha.jpg", show: true },
+    { name: "Vrinda Malhotra", handle: "unfiltered_.vrinda", code: "VRINDA100", bio: "", photo: "vrinda.jpg", show: true },
+    { name: "Guruprasad S",  handle: "endurance.guru", code: "GURU100", bio: "", photo: "guru.jpg", show: true },
+    { name: "Sunder Singh Bora", handle: "mindovermiles_100", code: "BORA100", bio: "", photo: "bora.jpg", show: true }
+  ],
+
   /* One block per event. The name in quotes must match the event page. */
   events: {
     "new-year-run-2027": {
@@ -11,20 +26,27 @@ var ONEPERCENT = {
       // "open"     = buttons say "Register now" and open paymentUrl
       // "closed"   = buttons say "Registrations closed" and do nothing
       // "soon"     = buttons say "Get notified" and open notifyUrl (Instagram)
-      status: "soon",
+      status: "open",
       notifyUrl: "https://instagram.com/onepercentevents.in",
       waitlistUrl: "/new-year-run-2027.html#join",
       // Paste your Razorpay page link between the quotes when approved:
-      paymentUrl: "",
+      paymentUrl: "https://rzp.io/rzp/onepercent-nyr27",
       // Creator codes. Each code points to that creator's discounted payment page (paste the link when it's ready).
       codes: {
-        "VISHAL100": "",
-        "SUMIT100": "",
-        "MANALI100": "",
-        "NITESH100": ""
+        "VISHAL100": "https://rzp.io/rzp/nyr27-vishal100",
+        "MANALI100": "https://rzp.io/rzp/nyr27-manali100",
+        "STRAVAMAXING": "https://rzp.io/rzp/nyr27-stravamaxing",
+        "ANIRUDHA100": "https://rzp.io/rzp/nyr27-anirudha100",
+        "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100",
+        "GURU100": "https://rzp.io/rzp/nyr27-guru100",
+        "BORA100": "https://rzp.io/rzp/nyr27-bora100"
+        // Add more like this once a creator's Razorpay page is live:
+        // "NITESH100": "https://rzp.io/rzp/nyr27-nitesh100",
       },
       // Run submission form link, added before 31 Dec:
-      submitRunUrl: ""
+      submitRunUrl: "",
+      // WhatsApp community invite link (shown on the thank-you page after payment):
+      communityUrl: "https://chat.whatsapp.com/KBjylmgobBS7BdufW9qjnb"
     }
     /* To add an event, copy the block above, put a comma after the
        previous block's closing brace, and change the name and links. */
@@ -119,6 +141,10 @@ document.addEventListener("DOMContentLoaded", function () {
     amtM.innerHTML = early ? "₹699<s>₹899</s>" : "₹899";
     amtE.innerHTML = "₹299";
     box.classList.remove("ok", "bad");
+    if (ev.status === "open" && ev.paymentUrl) {
+      document.querySelectorAll(".prices [data-event]").forEach(function (a) { a.href = ev.paymentUrl; });
+    }
+    try { sessionStorage.removeItem("opCode"); } catch (e) {}
   }
   function apply(raw, quiet) {
     var code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -126,6 +152,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!Object.prototype.hasOwnProperty.call(codes, code)) {
       reset(); box.classList.add("bad");
       msg.textContent = "Code not found. Check the spelling, or register at the regular price.";
+      return;
+    }
+    if (!codes[code]) {
+      reset(); box.classList.add("bad");
+      msg.textContent = "This code isn't active yet. Please try again later or register at the regular price.";
       return;
     }
     box.classList.remove("bad"); box.classList.add("ok");
@@ -143,8 +174,44 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!quiet && typeof gtag === "function") gtag("event", "code_applied", { code: code });
   }
   btn.addEventListener("click", function () { apply(input.value); });
+  input.addEventListener("input", function () {
+    if (!input.value.trim()) { reset(); msg.textContent = "Got a code from a creator? Enter it for ₹100 off medal entries or ₹50 off certificate entries."; }
+  });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(input.value); } });
   var q = new URLSearchParams(location.search).get("code"), saved = null;
   try { saved = sessionStorage.getItem("opCode"); } catch (e) {}
   if (q || saved) apply(q || saved, true);
+});
+
+
+/* ---------- creators section ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("[data-creators]").forEach(function (box) {
+    var ev = (ONEPERCENT.events || {})[box.getAttribute("data-creators")] || {};
+    var codes = ev.codes || {};
+    var list = (ONEPERCENT.creators || []).filter(function (c) { return c.show && codes[c.code]; });
+    var sec = box.closest("section");
+    if (!list.length) { if (sec) sec.style.display = "none"; return; }
+    var onEvent = location.pathname.indexOf("new-year-run-2027") !== -1;
+    function esc(t) { return String(t || "").replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+    box.innerHTML = list.map(function (c) {
+      var ini = c.name.split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+      var av = c.photo ? '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '" loading="lazy">' : esc(ini);
+      var href = (onEvent ? "" : "new-year-run-2027.html") + "?code=" + encodeURIComponent(c.code) + "#code";
+      return '<div class="creator"><div class="av">' + av + '</div><div class="info"><h3>' + esc(c.name) + '</h3>' +
+        '<a class="handle" href="https://instagram.com/' + esc(c.handle) + '" target="_blank" rel="noopener">@' + esc(c.handle) + '</a>' +
+        (c.bio ? '<p class="bio">' + esc(c.bio) + '</p>' : '') +
+        '<a class="use" href="https://instagram.com/' + esc(c.handle) + '" target="_blank" rel="noopener">Follow on Instagram →</a></div></div>';
+    }).join("");
+    if (onEvent) {
+      box.querySelectorAll("[data-code]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var inp = document.getElementById("codeInput"), b = document.getElementById("codeApply");
+          if (!inp || !b) return;
+          e.preventDefault(); inp.value = a.getAttribute("data-code"); b.click();
+          document.getElementById("code").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+  });
 });
