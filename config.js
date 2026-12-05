@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     amtE.innerHTML = "₹299";
     box.classList.remove("ok", "bad");
     if (ev.status === "open" && ev.paymentUrl) {
-      document.querySelectorAll(".prices [data-event]").forEach(function (a) { a.href = ev.paymentUrl; });
+      document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) { a.href = ev.paymentUrl; });
     }
     try { sessionStorage.removeItem("opCode"); } catch (e) {}
   }
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
     msg.innerHTML = "<b>" + code + " applied.</b> ₹100 off medal entries, ₹50 off certificate entries.";
     var url = codes[code];
     if (url) {
-      document.querySelectorAll(".prices [data-event]").forEach(function (a) {
+      document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) {
         if (/^Register/.test(a.textContent)) a.href = url;
       });
     }
