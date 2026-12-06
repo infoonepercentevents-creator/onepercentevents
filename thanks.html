@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=11">
-<script src="config.js?v=13"></script>
+<script src="config.js?v=14"></script>
 <style>
 .ty{background:var(--pink);color:#fff;padding:72px 0 64px}
 .ty h1{font-size:clamp(48px,8vw,96px);line-height:.95;margin:0 0 20px}
@@ -50,6 +50,7 @@
 .btn-line-plum{border-color:var(--plum);color:var(--plum)}
 .help{padding:40px 0 64px;color:var(--plum-muted);font-size:15px}
 @media (max-width:560px){.tl li{grid-template-columns:1fr;gap:6px}.ty{padding:48px 0}}
+@media(max-width:640px){.ty .actions .btn{flex:1 1 100%;width:100%}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -94,6 +95,7 @@ fbq('track','CompleteRegistration');
     <div class="note24"><span class="ic">✓</span><div><b>Your entry confirmation comes within 24 hours</b><br>on email and WhatsApp, with your distance and everything you need. Your Razorpay payment receipt is already in your inbox.</div></div>
     <div class="actions">
       <a class="btn btn-white" id="community" href="https://instagram.com/onepercentevents.in" target="_blank" rel="noopener">Follow @onepercentevents.in</a>
+      <a class="btn btn-line" id="igFollow" href="https://instagram.com/onepercentevents.in" target="_blank" rel="noopener">Follow us on Instagram</a>
       <a class="btn btn-line" id="shareBtn" href="#">Invite a friend</a>
     </div>
   </div>
@@ -152,7 +154,7 @@ fbq('track','CompleteRegistration');
   var id=p.get("razorpay_payment_id")||p.get("payment_id");
   if(id){var el=document.getElementById("pid");el.textContent="Payment ID: "+id;el.hidden=false;}
   var cu="https://chat.whatsapp.com/Hkaf6NHApOr8s38bfGt970";try{var ev=ONEPERCENT.events["new-year-run-2027"];if(ev&&ev.communityUrl)cu=ev.communityUrl;}catch(e){}var c=document.getElementById("community");c.href=cu;c.textContent="Join our WhatsApp community";
-  var msg="I just signed up for the New Year Run 2027 by One Percent Events. Walk or run 3K to 42K, anywhere, 31 Dec to 14 Jan. Join me: https://onepercentevents.in/events/new-year-run-2027.html";
+  var msg="I just signed up for the New Year Run 2027 by One Percent Events. Walk or run 3K to 42K, anywhere, 31 Dec to 14 Jan. Join me: https://onepercentevents.in/new-year-run-2027.html";
   var wa="https://wa.me/?text="+encodeURIComponent(msg);
   ["shareBtn","shareBtn2"].forEach(function(i){var b=document.getElementById(i);b.href=wa;b.target="_blank";b.rel="noopener";});
   if(typeof gtag==="function")gtag("event","purchase",{transaction_id:id||undefined,currency:"INR",items:[{item_name:"New Year Run 2027"}]});
