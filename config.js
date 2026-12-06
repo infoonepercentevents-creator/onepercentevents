@@ -41,7 +41,8 @@ var ONEPERCENT = {
         "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100",
         "GURU100": "https://rzp.io/rzp/nyr27-guru100",
         "BORA100": "https://rzp.io/rzp/nyr27-bora100",
-        "GR100": "https://rzp.io/rzp/nyr27-gr100"
+        "GR100": "https://rzp.io/rzp/nyr27-gr100",
+        "FIRST100": "https://rzp.io/rzp/nyr27-first100"
         // Add more like this once a creator's Razorpay page is live:
         // "NITESH100": "https://rzp.io/rzp/nyr27-nitesh100",
       },
