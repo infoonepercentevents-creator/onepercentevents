@@ -11,7 +11,7 @@ var ONEPERCENT = {
   creators: [
     { name: "Vishal Seth",   handle: "runfitevolve",  code: "VISHAL100",    bio: "", photo: "vishal.jpg", show: true },
     { name: "Manali Kumari", handle: "lift.momentum", code: "MANALI100",    bio: "", photo: "manali.jpg", show: true },
-    { name: "Neel Pahuja",   handle: "neelcoaches",   code: "STRAVAMAXING", bio: "", photo: "", show: false },
+    { name: "Neel Pahuja",   handle: "neelcoaches",   code: "STRAVAMAXING", bio: "", photo: "neel.jpg", show: true },
     { name: "Nitesh Gohar",  handle: "niteshgohar16", code: "NITESH100",    bio: "", photo: "", show: false },
     { name: "Anirudha Mane", handle: "_.anirudha7._", code: "ANIRUDHA100",  bio: "", photo: "anirudha.jpg", show: true },
     { name: "Vrinda Malhotra", handle: "unfiltered_.vrinda", code: "VRINDA100", bio: "", photo: "vrinda.jpg", show: true },
