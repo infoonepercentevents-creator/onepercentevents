@@ -42,7 +42,9 @@ var ONEPERCENT = {
         "BORA100": "https://rzp.io/rzp/nyr27-bora100",
         "GR100": "https://rzp.io/rzp/nyr27-gr100",
         "FIRST100": "https://rzp.io/rzp/nyr27-first100",
-        "SARTHAK100": "https://rzp.io/rzp/nyr27-sarthak100"
+        "SARTHAK100": "https://rzp.io/rzp/nyr27-sarthak100",
+        "VP100": "https://rzp.io/rzp/nyr27-vp100",
+        "POOJA100": "https://rzp.io/rzp/nyr27-pooja100"
         // Add more like this once a creator's Razorpay page is live:
       },
       // Run submission form link, added before 31 Dec:
