@@ -12,14 +12,11 @@ var ONEPERCENT = {
     { name: "Vishal Seth",   handle: "runfitevolve",  code: "VISHAL100",    bio: "", photo: "vishal.jpg", show: true },
     { name: "Manali Kumari", handle: "lift.momentum", code: "MANALI100",    bio: "", photo: "manali.jpg", show: true },
     { name: "Neel Pahuja",   handle: "neelcoaches",   code: "STRAVAMAXING", bio: "", photo: "neel.jpg", show: true },
-    { name: "Nitesh Gohar",  handle: "niteshgohar16", code: "NITESH100",    bio: "", photo: "", show: false },
     { name: "Anirudha Mane", handle: "_.anirudha7._", code: "ANIRUDHA100",  bio: "", photo: "anirudha.jpg", show: true },
     { name: "Vrinda Malhotra", handle: "unfiltered_.vrinda", code: "VRINDA100", bio: "", photo: "vrinda.jpg", show: true },
     { name: "Guruprasad S",  handle: "endurance.guru", code: "GURU100", bio: "", photo: "guru.jpg", show: true },
     { name: "Sunder Singh Bora", handle: "mindovermiles_100", code: "BORA100", bio: "", photo: "bora.jpg", show: true },
-    { name: "Gopal Rajpurohit", handle: "gr.fitne_ss", code: "GR100", bio: "", photo: "gopal.jpg", show: true },
-    { name: "Anand Kumar", handle: "trainfuelrecover", code: "TFR100", bio: "", photo: "", show: true },
-    { name: "Chirajeet Biswas", handle: "chirajeetbiswas", code: "JEET", bio: "", photo: "chirajeet.jpg", show: false }
+    { name: "Gopal Rajpurohit", handle: "gr.fitne_ss", code: "GR100", bio: "", photo: "gopal.jpg", show: true }
   ],
 
   /* One block per event. The name in quotes must match the event page. */
@@ -45,10 +42,8 @@ var ONEPERCENT = {
         "BORA100": "https://rzp.io/rzp/nyr27-bora100",
         "GR100": "https://rzp.io/rzp/nyr27-gr100",
         "FIRST100": "https://rzp.io/rzp/nyr27-first100",
-        "TFR100": "https://rzp.io/rzp/nyr27-tfr100",
         "SARTHAK100": "https://rzp.io/rzp/nyr27-sarthak100"
         // Add more like this once a creator's Razorpay page is live:
-        // "NITESH100": "https://rzp.io/rzp/nyr27-nitesh100",
       },
       // Run submission form link, added before 31 Dec:
       submitRunUrl: "",
@@ -182,7 +177,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   btn.addEventListener("click", function () { apply(input.value); });
   input.addEventListener("input", function () {
-    if (!input.value.trim()) { reset(); msg.textContent = "Got a code from a creator? Enter it for ₹100 off medal entries or ₹50 off certificate entries."; }
+    if (!input.value.trim()) { reset(); msg.textContent = "Enter your coupon code for ₹100 off medal entries or ₹50 off certificate entries."; }
   });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(input.value); } });
   var q = new URLSearchParams(location.search).get("code"), saved = null;
