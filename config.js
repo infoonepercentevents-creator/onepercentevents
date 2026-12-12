@@ -31,14 +31,16 @@ var ONEPERCENT = {
       notifyUrl: "https://instagram.com/onepercentevents.in",
       waitlistUrl: "/new-year-run-2027.html#join",
       // Paste your Razorpay page link between the quotes when approved:
-      paymentUrl: "https://rzp.io/rzp/onepercent-nyr27",
+      paymentUrl: "https://rzp.io/rzp/nyr27-medal",
+      // Certificate-only page (used by the "Certificate only" button):
+      certUrl: "https://rzp.io/rzp/nyr27-cert",
       // Creator codes. Each code points to that creator's discounted payment page (paste the link when it's ready).
       codes: {
         "VISHAL100": "https://rzp.io/rzp/nyr27-vishal100",
         "MANALI100": "https://rzp.io/rzp/nyr27-manali100",
         "STRAVAMAXING": "https://rzp.io/rzp/nyr27-stravamaxing",
         "ANIRUDHA100": "https://rzp.io/rzp/nyr27-anirudha100",
-        "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100",
+        "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100-medal",
         "GURU100": "https://rzp.io/rzp/nyr27-guru100",
         "BORA100": "https://rzp.io/rzp/nyr27-bora100",
         "GR100": "https://rzp.io/rzp/nyr27-gr100",
@@ -46,6 +48,10 @@ var ONEPERCENT = {
         "SARTHAK100": "https://rzp.io/rzp/nyr27-sarthak100",
         "POOJA100": "https://rzp.io/rzp/nyr27-pooja100"
         // Add more like this once a creator's Razorpay page is live:
+      },
+      // Certificate-only pages for codes (the "Certificate only" button uses these; codes not listed here use the page above):
+      certCodes: {
+        "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100-cert"
       },
       // Run submission form link, added before 31 Dec:
       submitRunUrl: "",
@@ -76,6 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (s === "closed") { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); el.style.opacity = ".55"; el.style.pointerEvents = "none"; return; }
     if (s === "open" && !ev.paymentUrl) { s = "waitlist"; el.textContent = labels.waitlist[0]; }
     var url = s === "open" ? ev.paymentUrl : (s === "soon" ? ev.notifyUrl : ev.waitlistUrl);
+    if (s === "open" && el.getAttribute("data-plan") === "cert" && ev.certUrl) url = ev.certUrl;
     if (location.pathname.indexOf("new-year-run-2027") !== -1 && url.indexOf("#") !== -1) url = url.slice(url.indexOf("#"));
     el.href = url;
     if (/^https?:/.test(url)) { el.target = "_blank"; el.rel = "noopener"; }
@@ -146,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
     amtE.innerHTML = "₹299";
     box.classList.remove("ok", "bad");
     if (ev.status === "open" && ev.paymentUrl) {
-      document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) { a.href = ev.paymentUrl; });
+      document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) { a.href = (a.getAttribute("data-plan") === "cert" && ev.certUrl) ? ev.certUrl : ev.paymentUrl; });
     }
     try { sessionStorage.removeItem("opCode"); } catch (e) {}
   }
@@ -171,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var url = codes[code];
     if (url) {
       document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) {
-        if (/^Register/.test(a.textContent)) a.href = url;
+        if (/^Register/.test(a.textContent)) a.href = (a.getAttribute("data-plan") === "cert") ? ((ev.certCodes || {})[code] || url) : url;
       });
     }
     try { sessionStorage.setItem("opCode", code); } catch (e) {}
