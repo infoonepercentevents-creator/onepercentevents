@@ -38,25 +38,38 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <!-- End Meta Pixel -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "New Year Run 2027 · One Percent Events", "description": "A virtual walk/run challenge across India. Pick 3K, 5K, 10K, 21K or 42K and complete it in one go, anywhere, any day between 31 December 2026 and 14 January 2027. Finishers earn the Level 1 medal and e-certificate. Earned, not bought.", "startDate": "2026-12-31T00:00:00+05:30", "endDate": "2027-01-14T23:59:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "location": {"@type": "VirtualLocation", "url": "https://onepercentevents.in/new-year-run-2027.html"}, "image": ["https://onepercentevents.in/og-image.jpg"], "organizer": {"@type": "Organization", "name": "One Percent Events", "url": "https://onepercentevents.in"}, "offers": [{"@type": "Offer", "name": "Medal entry (medal + e-certificate), early bird", "price": "699", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "validFrom": "2026-12-05T20:00:00+05:30", "url": "https://onepercentevents.in/new-year-run-2027.html"}, {"@type": "Offer", "name": "E-certificate only", "price": "299", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "validFrom": "2026-12-05T20:00:00+05:30", "url": "https://onepercentevents.in/new-year-run-2027.html"}]}</script>
 <style>
-/* hero CTA: neon, visible at first glance */
-.hero .hero-cta{background:#C6FF00!important;color:#3D0A26!important;font-weight:800;box-shadow:0 8px 24px rgba(61,10,38,.25);transition:transform .15s ease}
-.hero .cta-price{flex:1 1 100%;margin:4px 0 0;font-size:14px;opacity:.95}
-.hero .cta-price b{font-size:16px}
-.hero .cta-price s{opacity:.7}
+/* hero: price + neon CTA at first glance */
 .hero .wrap>div{display:flex;flex-direction:column}
 .hero .crumb{order:-1}
 .hero .status{order:0;align-self:flex-start}
-.hero h1{order:1;margin-bottom:22px}
-.hero .actions{order:2;margin-bottom:28px}
-.hero .lead{order:3}
-.hero .meta{order:4}
-.hero .xo-strip{order:5}
-.hero .hero-cta{min-height:56px;font-size:17px;padding-left:36px;padding-right:36px}
+.hero h1{order:1;margin-bottom:16px}
+.hero h1 .pk{color:#3D0A26}
+.hero .mrow{order:2;display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.hero .mrow img{width:110px;height:110px;border-radius:18px;object-fit:cover;box-shadow:0 10px 24px rgba(61,10,38,.3);flex:none}
+.hero .mrow p{margin:0;font-size:15px;line-height:1.4}
+.hero .mrow b{display:block;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1}
+.hero .mrow s{font-size:16px;font-weight:600;opacity:.6;margin-left:6px}
+.hero .actions{order:3;margin-bottom:28px}
+.hero .lead{order:4}
+.hero .meta{order:5}
+.hero .xo-strip{order:6}
+.hero .hero-cta{background:#C6FF00!important;color:#3D0A26!important;font-weight:800;box-shadow:0 8px 24px rgba(61,10,38,.25);min-height:58px;font-size:18px;padding-left:40px;padding-right:40px}
+.hero .hero-cta::after{content:" \2192"}
 @media (max-width:760px){
   .hero-mark,.hero .crumb{display:none!important}
-  .hero .wrap{padding-top:24px!important}
-  .hero .hero-cta{min-height:58px;font-size:18px}
+  .hero .wrap{padding-top:22px!important}
+  .hero .lead{font-size:16px}
   .hero .actions .btn-line{display:none}
+  .hero .mrow img{width:96px;height:96px}
+  .hero .mrow b{font-size:26px}
+  .mbar{display:none!important}
+  .sbar{transform:none!important;background:#C6FF00!important;color:#3D0A26!important;padding:8px 8px 8px 20px!important}
+  .sbar b{font-size:18px!important}
+  .sbar b s{font-size:13px;opacity:.55}
+  .sbar span{color:#3D0A26!important;font-size:12px!important}
+  .sbar .btn{background:#3D0A26!important;color:#fff!important;padding:14px 22px!important;font-size:16px!important}
+  .sbar .btn::after{content:" \2192"}
+  body.has-sbar{padding-bottom:96px}
 }
 </style>
 </head>
@@ -85,14 +98,14 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div>
       <p class="crumb"><a href="events.html">Events</a> / New Year Run 2027</p>
       <span class="status" data-event="new-year-run-2027" data-status>Opening soon · Join the waitlist</span>
-      <h1>New Year<br>Run 2027</h1>
+      <h1>New Year<br><span class="pk">Run 2027</span></h1>
+      <div class="mrow"><img src="medal-pair.jpg" alt="Level 1 finisher medal, front and back" width="120" height="120"><p><b>₹699 <s>₹899</s></b>Medal + e-certificate<br>Early bird ends 20 Dec</p></div>
       <p class="lead">Walk or run 3K to 42K, anywhere in India, between 31 December and 14 January. Finish it to clear Level 1 and step one level closer to the 1%.</p>
       <ul class="meta"><li>Level 1 challenge</li><li>31 Dec – 14 Jan</li><li>Virtual · Anywhere in India</li><li>Walk or run</li><li>3K · 5K · 10K · 21K · 42K</li></ul>
       <a class="xo-strip" href="#crossover"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><rect x="3" y="9" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 13h18M12 9v12" stroke="currentColor" stroke-width="2"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Crossover bonus:</b> finish your run on 31 Dec <i>or</i> 1 Jan to unlock a surprise gift (medal entries) →</span></a>
       <div class="actions">
         <a class="btn btn-white hero-cta" data-event="new-year-run-2027" href="#">Join the waitlist</a>
         <a class="btn btn-line" href="#levels">Levels and prices</a>
-        <p class="cta-price"><span style="white-space:nowrap">Medal entry <b>₹699</b> <s>₹899</s></span> · <span style="white-space:nowrap">early bird till 20 Dec</span> · <span style="white-space:nowrap">E-certificate ₹299</span></p>
       </div>
     </div>
     <svg class="amark hero-mark in" viewBox="68 42 84 122" role="img" aria-label="One Percent Events mark: an unfinished circle forming O and P"><path class="ring" d="M116.73 58.89 A26 26 0 1 1 103.27 58.89" fill="none" stroke="#FFFFFF" stroke-width="15"/><polygon class="stem" points="76.5,84 91.5,84 91.5,140 76.5,156" fill="#FFFFFF"/><circle class="gapdot" cx="110" cy="58.2" r="4.6" fill="#C6FF00"/></svg>
@@ -292,12 +305,9 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   </div>
   <div class="fine"><span>© <span id="year">2026</span> One Percent Events. All rights reserved.</span><span>#OnePercentEvents</span></div>
 </div></footer>
-<div class="sbar" id="sbar" aria-hidden="true"><div><b>New Year Run 2027</b><span>Registrations open · from ₹299</span></div><a class="btn" data-event="new-year-run-2027" href="#levels" tabindex="-1">Register</a></div>
+<div class="sbar on" id="sbar"><div><b>₹699 <s>₹899</s></b><span>Early bird · ends 20 Dec</span></div><a class="btn" data-event="new-year-run-2027" href="#levels">Register</a></div>
 <script>
-(function(){var bar=document.getElementById("sbar");if(!bar||!("IntersectionObserver" in window))return;document.body.classList.add("has-sbar");
-var targets=document.querySelectorAll(".hero, .prices, [data-codes], .final, .site-foot"),vis=new Set();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});var on=vis.size===0;bar.classList.toggle("on",on);bar.setAttribute("aria-hidden",on?"false":"true");bar.querySelector("a").tabIndex=on?0:-1;},{threshold:0});
-targets.forEach(function(t){io.observe(t)});})();
+(function(){var bar=document.getElementById("sbar");if(bar){document.body.classList.add("has-sbar");}})();
 </script>
 </body>
 </html>
