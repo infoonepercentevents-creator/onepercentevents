@@ -151,12 +151,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var amtM = document.getElementById("amtMedal"), amtE = document.getElementById("amtEcert");
   var early = Date.now() < Date.parse("2026-12-21T00:00:00+05:30");
   var medal = early ? 699 : 899;
+  var heroB = document.querySelector(".hero .mrow b"), barB = document.querySelector(".sbar b");
+  var heroB0 = heroB ? heroB.innerHTML : "", barB0 = barB ? barB.innerHTML : "";
   function reset() {
+    if (heroB) heroB.innerHTML = heroB0;
+    if (barB) barB.innerHTML = barB0;
     amtM.innerHTML = early ? "₹699<s>₹899</s>" : "₹899";
     amtE.innerHTML = "₹299";
     box.classList.remove("ok", "bad");
     if (ev.status === "open" && ev.paymentUrl) {
-      document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) { a.href = (a.getAttribute("data-plan") === "cert" && ev.certUrl) ? ev.certUrl : ev.paymentUrl; });
+      document.querySelectorAll(".prices [data-event], .sbar [data-event], .hero-cta[data-event]").forEach(function (a) { a.href = (a.getAttribute("data-plan") === "cert" && ev.certUrl) ? ev.certUrl : ev.paymentUrl; });
     }
     try { sessionStorage.removeItem("opCode"); } catch (e) {}
   }
@@ -177,10 +181,13 @@ document.addEventListener("DOMContentLoaded", function () {
     input.value = code;
     amtM.innerHTML = "₹" + (medal - 100) + "<s>₹" + medal + "</s>";
     amtE.innerHTML = "₹249<s>₹299</s>";
+    var codePrice = "₹" + (medal - 100) + " <s>₹" + medal + "</s>";
+    if (heroB) heroB.innerHTML = codePrice;
+    if (barB) barB.innerHTML = codePrice;
     msg.innerHTML = "<b>" + code + " applied.</b> ₹100 off medal entries, ₹50 off certificate entries.";
     var url = codes[code];
     if (url) {
-      document.querySelectorAll(".prices [data-event], .sbar [data-event]").forEach(function (a) {
+      document.querySelectorAll(".prices [data-event], .sbar [data-event], .hero-cta[data-event]").forEach(function (a) {
         if (/^Register/.test(a.textContent)) a.href = (a.getAttribute("data-plan") === "cert") ? ((ev.certCodes || {})[code] || url) : url;
       });
     }
