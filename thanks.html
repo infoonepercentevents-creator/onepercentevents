@@ -61,19 +61,9 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1487941443519286');fbq('track','PageView');
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="rzp.io"],a[href*="razorpay"]');if(a)fbq('track','InitiateCheckout');});
-(function(){
-  // Count a registration only when the visitor arrives straight from a Razorpay payment,
-  // and only once per payment (refreshes and direct visits are not counted).
-  var q=new URLSearchParams(location.search);
-  var pid=q.get('razorpay_payment_id')||'';
-  var ref=document.referrer||'';
-  var fromPay=!!pid||/razorpay\.com|rzp\.io/i.test(ref);
-  if(!fromPay)return;
-  var key='op_reg_'+(pid||ref);
-  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
-  if(pid){fbq('track','CompleteRegistration',{},{eventID:pid});}
-  else{fbq('track','CompleteRegistration');}
-})();
+// Registrations are reported to Meta by the server connection (Razorpay -> Cloudflare -> Meta),
+// which carries the payment ID. The page itself no longer sends CompleteRegistration,
+// so each sale is counted once.
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1487941443519286&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
