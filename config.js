@@ -20,7 +20,8 @@ var ONEPERCENT = {
     { name: "Pooja Tomar", handle: "Poojat_unfiltered", code: "POOJA100", bio: "", photo: "pooja.jpg", show: true },
     { name: "Gaurav Sharma", handle: "gauravrunning_", code: "GAURAV100", bio: "", photo: "gaurav.jpg", show: true },
     { name: "Rajath R Pai", handle: "Oddlypaiii", code: "PAI100", bio: "", photo: "rajath.jpg", show: true },
-    { name: "Amit Kumar", handle: "amittfits", code: "AMIT100", bio: "", photo: "amit.jpg", show: true }
+    { name: "Amit Kumar", handle: "amittfits", code: "AMIT100", bio: "", photo: "amit.jpg", show: true },
+    { name: "Shiva Bisht", handle: "shivabisht_", code: "SHIVA100", bio: "", photo: "shiva.jpg", show: true }
   ],
 
   /* One block per event. The name in quotes must match the event page. */
@@ -52,7 +53,8 @@ var ONEPERCENT = {
         "POOJA100": "https://rzp.io/rzp/nyr27-pooja100",
         "GAURAV100": "https://rzp.io/rzp/nyr27-gaurav100-medal",
         "PAI100": "https://rzp.io/rzp/nyr27-pai100-medal",
-        "AMIT100": "https://rzp.io/rzp/nyr27-amit100-medal"
+        "AMIT100": "https://rzp.io/rzp/nyr27-amit100-medal",
+        "SHIVA100": "https://rzp.io/rzp/nyr27-shiva100-medal"
         // Add more like this once a creator's Razorpay page is live:
       },
       // Certificate-only pages for codes (the "Certificate only" button uses these; codes not listed here use the page above):
@@ -60,7 +62,8 @@ var ONEPERCENT = {
         "VRINDA100": "https://rzp.io/rzp/nyr27-vrinda100-cert",
         "GAURAV100": "https://rzp.io/rzp/nyr27-gaurav100-cert",
         "PAI100": "https://rzp.io/rzp/nyr27-pai100-cert",
-        "AMIT100": "https://rzp.io/rzp/nyr27-amit100-cert"
+        "AMIT100": "https://rzp.io/rzp/nyr27-amit100-cert",
+        "SHIVA100": "https://rzp.io/rzp/nyr27-shiva100-cert"
       },
       // Run submission form link, added before 31 Dec:
       submitRunUrl: "",
