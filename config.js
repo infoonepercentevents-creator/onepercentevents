@@ -407,6 +407,14 @@ document.addEventListener("DOMContentLoaded", function () {
       msg.textContent = "Code not found. Check the spelling, or register at the regular price.";
       return;
     }
+    /* Codes switched off during the Christmas price (their Razorpay page wasn't changed). Add or remove codes here. */
+    var OFF_DURING_XMAS = ["SARTHAK100"];
+    if (OFF_DURING_XMAS.indexOf(code) !== -1 && window.OP_xmasOn && window.OP_xmasOn()) {
+      reset(); box.classList.add("bad");
+      try { sessionStorage.removeItem("opCode"); } catch (e) {}
+      msg.textContent = "This code isn't valid during the Christmas offer. The Christmas price ₹699 already applies.";
+      return;
+    }
     if (!codes[code]) {
       reset(); box.classList.add("bad");
       msg.textContent = "This code isn't active yet. Please try again later or register at the regular price.";
