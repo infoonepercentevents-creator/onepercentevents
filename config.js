@@ -276,18 +276,18 @@ var RUNNERS = [
       document.getElementById("rwB").innerHTML = chips(RUNNERS.slice(half));
       wall.hidden = false;
     }
-    var line = document.getElementById("runLine");
-    if (line && RUNNERS.length) {
+    var lines = document.querySelectorAll(".runline");
+    if (lines.length && RUNNERS.length) {
       var order = RUNNERS.slice();
       for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
       var k = 0;
       var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); };
       var show = function () {
         var r = order[k % order.length]; k++;
-        line.classList.remove("in");
-        setTimeout(function () { line.innerHTML = '<span class="dot"></span><b>' + esc(r.name) + '</b> is running the ' + esc(r.distance); line.classList.add("in"); }, 250);
+        lines.forEach(function (l) { l.classList.remove("in"); });
+        setTimeout(function () { lines.forEach(function (l) { l.innerHTML = '<span class="dot"></span><b>' + esc(r.name) + '</b> is running the ' + esc(r.distance); l.classList.add("in"); }); }, 250);
       };
-      line.hidden = false; show(); setInterval(show, 5000);
+      lines.forEach(function (l) { l.hidden = false; }); show(); setInterval(show, 5000);
     }
 
     /* test panel: preview copies only, never on the live site */

@@ -755,3 +755,23 @@ s.pold{opacity:1!important}
 
 @media (min-width:768px){.xmas .ubar-t::before{display:none}}
 .xtag::before{width:13px;height:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 3 4 13h4l-6 8h6l-5 6h18l-5-6h6l-6-8h4z' fill='%2316a34a'/%3E%3Crect x='10.5' y='26' width='3' height='4' fill='%23ff2e88'/%3E%3Cpath d='M12 0l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 6l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z' fill='%23ff2e88'/%3E%3Ccircle cx='10' cy='12' r='1' fill='%23ff2e88'/%3E%3Ccircle cx='14' cy='18' r='1' fill='%23fff'/%3E%3Ccircle cx='9' cy='22' r='1' fill='%23ff2e88'/%3E%3Ccircle cx='16' cy='24' r='1' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* ===== v8: runner line in first screen; plum dock behind phone bar (stops Safari tinting the toolbar lime) ===== */
+.hero .buybox .runline,.hoffer .runline{margin:12px 0 14px;font-size:15px}
+.hoffer .runline{background:#FFE4F0;color:#3D0A26}
+@media (max-width:767px){
+  body.has-sbar::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));background:#3D0A26;z-index:94;pointer-events:none}
+  body.has-sbar{padding-bottom:104px}
+}
+
+/* ===== v9: phone polish ===== */
+@media (max-width:767px){
+  .hero .meta{display:none}
+  .hero .lead{font-size:15px;line-height:1.55;margin-bottom:18px}
+  .hero .xo-strip{margin-top:0}
+  .hero .buybox{margin-bottom:18px}
+  .trust{margin-bottom:0}
+  .runwall{padding:40px 0 36px}
+  .runwall h2{margin-bottom:20px}
+  .rw-chip{padding:8px 14px;font-size:15px}
+}
