@@ -75,6 +75,234 @@ var ONEPERCENT = {
   }
 };
 
+
+/* ============================================================
+   CHRISTMAS OFFER + COUNTDOWN BAR  (edit these lines)
+   All times are India time (IST, +05:30), whatever the visitor's phone says.
+   ============================================================ */
+var OFFER = {
+  start:          "2026-12-23T00:00:00+05:30", // Christmas price starts showing
+  end:            "2026-12-26T23:59:59+05:30", // Christmas price ends (26 Dec, 11:59 PM)
+  christmasPrice: 699,                         // medal entry during the offer
+  regularPrice:   899,                         // medal entry after the offer
+  codeDiscount:   100,                         // creator code: ₹100 off medal entries
+  runStart:       "2026-12-31T00:00:00+05:30", // the run window opens
+  regClose:       "2027-01-09T23:59:59+05:30", // registrations close (Razorpay pages expire)
+  runEnd:         "2027-01-14T23:59:59+05:30"  // the run window closes; bar disappears after this
+};
+
+/* Runner names shown under the Register button, one at a time, every 5 seconds.
+   First names only, with the distance. Add or remove lines by hand.
+   Leave the list empty  ( var RUNNERS = []; )  to hide the line. */
+var RUNNERS = [
+    { name: "Akshay", distance: "21K" },
+    { name: "Vansh", distance: "21K" },
+    { name: "Kanishk", distance: "5K" },
+    { name: "Preet", distance: "5K" },
+    { name: "Shashikiran", distance: "5K" },
+    { name: "Dhairya", distance: "10K" },
+    { name: "Narendra", distance: "21K" },
+    { name: "Bhoomika", distance: "5K" },
+    { name: "Avinash", distance: "10K" },
+    { name: "Suraj", distance: "10K" },
+    { name: "Sushmitha", distance: "3K" },
+    { name: "Shri", distance: "5K" },
+    { name: "Debjoyti", distance: "5K" },
+    { name: "Pulkit", distance: "5K" },
+    { name: "Kartik", distance: "5K" },
+    { name: "Ayushka", distance: "10K" },
+    { name: "Gagandeep", distance: "10K" },
+    { name: "Ashwini", distance: "5K" },
+    { name: "Phani", distance: "5K" },
+    { name: "Yuvaraj", distance: "3K" },
+    { name: "Ishani", distance: "3K" },
+    { name: "Afsana", distance: "5K" },
+    { name: "Ashutosh", distance: "10K" },
+    { name: "Mayur", distance: "5K" },
+    { name: "Payal", distance: "5K" },
+    { name: "Purvesh", distance: "10K" },
+    { name: "Adilkhan", distance: "5K" },
+    { name: "Sakshi", distance: "3K" },
+    { name: "Dibyaakansha", distance: "10K" },
+    { name: "Rudra", distance: "5K" },
+    { name: "Griselle", distance: "5K" },
+    { name: "Tejpreet", distance: "5K" },
+    { name: "Acsarus", distance: "5K" },
+    { name: "Lanu", distance: "10K" },
+    { name: "Dharm", distance: "42K" },
+    { name: "Kartik", distance: "10K" },
+    { name: "Chinmayee", distance: "5K" },
+    { name: "Mudit", distance: "5K" },
+    { name: "Akanksha", distance: "5K" },
+    { name: "Kisholay", distance: "5K" },
+    { name: "Rishabh", distance: "21K" },
+    { name: "Dhruv", distance: "10K" },
+    { name: "Aditya", distance: "5K" },
+    { name: "Smit", distance: "42K" },
+    { name: "Sneha", distance: "10K" },
+    { name: "Shatrughan", distance: "5K" },
+    { name: "Ashutosh", distance: "3K" },
+    { name: "Arpita", distance: "5K" },
+    { name: "Muhammed", distance: "5K" },
+    { name: "Panya", distance: "10K" },
+    { name: "Deep", distance: "10K" },
+    { name: "Aakash", distance: "10K" },
+    { name: "Satyam", distance: "10K" },
+    { name: "Velappan", distance: "10K" },
+    { name: "Jimit", distance: "10K" },
+    { name: "Abhishek", distance: "10K" },
+    { name: "Rehan", distance: "10K" },
+    { name: "Hammad", distance: "5K" },
+    { name: "Denzil", distance: "5K" },
+    { name: "Udit", distance: "5K" }
+];
+
+
+/* ---------- Christmas offer: clock, prices, top bar, sticky button, runner names ---------- */
+(function () {
+  var T = function (x) { return Date.parse(x); };
+  var LIVE_HOSTS = ["onepercentevents.in", "www.onepercentevents.in"];
+  var isLive = LIVE_HOSTS.indexOf(location.hostname) !== -1;
+  // Test clock (preview only, never on the live site): ?testnow=2026-12-26T23:59:30+05:30
+  var shift = 0;
+  try {
+    var tn = new URLSearchParams(location.search).get("testnow") || (window.OP_TESTNOW || "");
+    if (tn && !isLive && !isNaN(T(tn))) shift = T(tn) - Date.now();
+  } catch (e) {}
+  function now() { return Date.now() + shift; }
+  window.OP_setTestNow = function (iso) { if (isLive) return; shift = iso ? T(iso) - Date.now() : 0; window.OP_tick && window.OP_tick(true); };
+  function xmasOn() { var n = now(); return n >= T(OFFER.start) && n <= T(OFFER.end); }
+  window.OP_medalPrice = function () { return xmasOn() ? OFFER.christmasPrice : OFFER.regularPrice; };
+  window.OP_xmasOn = xmasOn;
+  function phase() {
+    var n = now();
+    if (n < T(OFFER.start)) return "pre";
+    if (n <= T(OFFER.end)) return "xmas";
+    if (n < T(OFFER.runStart)) return "soon";
+    if (n <= T(OFFER.regClose)) return "live";
+    if (n <= T(OFFER.runEnd)) return "closed";
+    return "over";
+  }
+  function pad(x) { return (x < 10 ? "0" : "") + x; }
+  function left(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    return (d ? d + "d " : "") + h + "h " + pad(m) + "m " + pad(sec) + "s";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var ev = (ONEPERCENT.events || {})["new-year-run-2027"] || {};
+    var onEvent = location.pathname.indexOf("new-year-run-2027") !== -1;
+    /* floating Register bar on every page (phones), except the thank-you page */
+    if (!document.querySelector(".sbar") && location.pathname.indexOf("thanks") === -1) {
+      var fb = document.createElement("div");
+      fb.className = "sbar on"; fb.id = "sbar";
+      fb.innerHTML = '<div><b data-medal-price>₹' + OFFER.regularPrice + '</b><span class="pnote">New Year Run 2027</span></div><a class="btn" data-event="new-year-run-2027" href="' + (ev.paymentUrl || "new-year-run-2027.html") + '">Register now</a>';
+      document.body.appendChild(fb); document.body.classList.add("has-sbar");
+    }
+    var hasBottomBar = !!document.querySelector(".sbar, .mbar");
+
+    /* top bar */
+    var bar = document.createElement("div");
+    bar.className = "ubar" + (hasBottomBar ? " ubar-mob-nobtn" : "");
+    bar.id = "ubar";
+    bar.innerHTML = '<div class="ubar-in"><span class="ubar-t"></span><a class="ubar-btn" data-event="new-year-run-2027" href="' + (ev.paymentUrl || "new-year-run-2027.html") + '">Register now</a></div>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var txt = bar.querySelector(".ubar-t"), btn = bar.querySelector(".ubar-btn");
+    function setH() { document.documentElement.style.setProperty("--ubar-h", bar.hidden ? "0px" : bar.offsetHeight + "px"); }
+
+    /* prices shown on the event page */
+    var heroB = document.querySelector(".hero .mrow b"), sbarB = document.querySelector(".sbar b");
+    var notes = document.querySelectorAll(".pnote"), amtM = document.getElementById("amtMedal"), medalNote = document.getElementById("medalNote");
+    var note0 = medalNote ? medalNote.textContent : "", sbarNote2 = document.querySelector(".sbar .pnote");
+    window.OP_renderPrices = function () {
+      var x = xmasOn(), box = document.querySelector("[data-codes]");
+      var coded = box && box.classList.contains("ok");
+      var reg = OFFER.regularPrice, pay = window.OP_medalPrice() - (coded ? OFFER.codeDiscount : 0), off = reg - pay;
+      var html = off > 0
+        ? '<span class="pnew">₹' + pay + '</span><s class="pold">₹' + reg + '</s><em class="poff">₹' + off + ' OFF</em>'
+        : '<span class="pnew">₹' + reg + '</span>';
+      if (heroB) heroB.innerHTML = html;
+      if (sbarB) sbarB.innerHTML = html;
+      if (amtM) amtM.innerHTML = html;
+      document.querySelectorAll("[data-medal-price]").forEach(function (e) { e.innerHTML = html; });
+      notes.forEach(function (n) { if (n !== sbarNote2) n.textContent = x ? "Save ₹" + (reg - OFFER.christmasPrice) + " till 26 Dec" : "Registrations close 9 Jan"; });
+      if (medalNote) medalNote.textContent = x ? "Christmas price till 26 Dec, 11:59 PM. Then ₹" + reg + "." : note0;
+    };
+
+
+    var lastPhase = null, lastX = null, sbarNote = document.querySelector(".sbar .pnote");
+    window.OP_tick = function (force) {
+      var p = phase(), n = now(), x = xmasOn();
+      if (p === "pre" || p === "over") { bar.hidden = true; }
+      else {
+        bar.hidden = false;
+        if (p === "xmas") {
+          var ms0 = T(OFFER.end) - n;
+          txt.innerHTML = '<span class="ub-l">Save ₹' + (OFFER.regularPrice - OFFER.christmasPrice) + ': Christmas price </span><span class="ub-s">Save ₹' + (OFFER.regularPrice - OFFER.christmasPrice) + ' · </span><b>₹' + OFFER.christmasPrice + '</b> ends in <b class="cd">' + left(ms0) + '</b>';
+          var sx = Math.max(0, Math.floor(ms0 / 1000)), parts = { d: Math.floor(sx / 86400), h: pad(Math.floor(sx % 86400 / 3600)), m: pad(Math.floor(sx % 3600 / 60)), s: pad(sx % 60) };
+          document.querySelectorAll("[data-cd]").forEach(function (e) { e.textContent = parts[e.getAttribute("data-cd")]; });
+          if (sbarNote) sbarNote.textContent = "Ends in " + left(ms0).replace(/ \d+s$/, "");
+        }
+        else if (p === "soon") {
+          var ms = T(OFFER.runStart) - n, days = Math.ceil(ms / 86400000);
+          txt.innerHTML = ms > 86400000 ? 'The run starts in <b>' + days + ' days</b>' : 'The run starts in <b>' + left(ms).replace(/ \d+s$/, "") + '</b>';
+        }
+        else if (p === "live") txt.innerHTML = 'The run is live. <b>Register before 9 Jan.</b>';
+        else if (p === "closed") txt.innerHTML = 'The run is live. Finish your run by <b>14 Jan</b>.';
+        btn.style.display = (p === "closed") ? "none" : "";
+      }
+      document.querySelectorAll(".xmasbox, [data-xmas-only]").forEach(function (e) { e.hidden = (p !== "xmas"); });
+      document.documentElement.classList.toggle("xmas", p === "xmas");
+      var sb = document.getElementById("sbar"); if (sb) sb.style.display = (p === "closed" || p === "over") ? "none" : "";
+      if (p !== "xmas" && sbarNote && sbarNote.textContent.indexOf("Ends in") === 0) sbarNote.textContent = onEvent ? "Registrations close 9 Jan" : "New Year Run 2027 · Registrations close 9 Jan";
+      if (p !== lastPhase || force) { setH(); lastPhase = p; }
+      if (x !== lastX || force) { lastX = x; window.OP_renderPrices(); }
+    };
+    window.OP_tick(true);
+    setInterval(window.OP_tick, 1000);
+    window.addEventListener("resize", setH);
+
+    /* sticky Register button at the bottom on phones: hide it while the main Register button is on screen */
+    var sbar = document.querySelector(".sbar"), main = document.querySelector(".hero .hero-cta");
+    if (sbar) sbar.classList.add("on"); // always visible on phones
+
+    /* runner names */
+    var wall = document.getElementById("runners");
+    if (wall && RUNNERS.length) {
+      var e2 = function (v) { return String(v).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); };
+      var chips = function (list) { var h = list.map(function (r) { return '<span class="rw-chip"><b>' + e2(r.name) + '</b> ' + e2(r.distance) + '</span>'; }).join(""); return h + h; };
+      var half = Math.ceil(RUNNERS.length / 2);
+      document.getElementById("rwA").innerHTML = chips(RUNNERS.slice(0, half));
+      document.getElementById("rwB").innerHTML = chips(RUNNERS.slice(half));
+      wall.hidden = false;
+    }
+    var line = document.getElementById("runLine");
+    if (line && RUNNERS.length) {
+      var order = RUNNERS.slice();
+      for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+      var k = 0;
+      var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); };
+      var show = function () {
+        var r = order[k % order.length]; k++;
+        line.classList.remove("in");
+        setTimeout(function () { line.innerHTML = '<span class="dot"></span><b>' + esc(r.name) + '</b> is running the ' + esc(r.distance); line.classList.add("in"); }, 250);
+      };
+      line.hidden = false; show(); setInterval(show, 5000);
+    }
+
+    /* test panel: preview copies only, never on the live site */
+    if (!isLive) {
+      var tp = document.createElement("div");
+      tp.className = "op-test";
+      tp.innerHTML = '<b class="op-tg">Test clock ▾</b><div class="op-bs">' +
+        ['Real time|', '24 Dec 10:00 am|2026-12-24T10:00:00+05:30', '26 Dec 11:59:40 pm|2026-12-26T23:59:40+05:30', '28 Dec|2026-12-28T12:00:00+05:30', '30 Dec 9 pm|2026-12-30T21:00:00+05:30', '2 Jan|2027-01-02T12:00:00+05:30', '11 Jan|2027-01-11T12:00:00+05:30', '15 Jan|2027-01-15T12:00:00+05:30']
+          .map(function (o) { var a = o.split("|"); return '<button type="button" data-t="' + a[1] + '">' + a[0] + '</button>'; }).join("") + '</div>';
+      document.body.appendChild(tp);
+      tp.addEventListener("click", function (e) { if (e.target.closest(".op-tg")) { tp.classList.toggle("open"); return; } var b = e.target.closest("button"); if (b) { window.OP_setTestNow(b.getAttribute("data-t")); tp.querySelectorAll("button").forEach(function (x) { x.classList.toggle("sel", x === b); }); } });
+    }
+  });
+})();
+
 /* ---- no need to edit below this line ---- */
 document.addEventListener("DOMContentLoaded", function () {
   var labels = {
@@ -158,18 +386,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var codes = ev.codes || {};
   var input = document.getElementById("codeInput"), btn = document.getElementById("codeApply"), msg = document.getElementById("codeMsg");
   var amtM = document.getElementById("amtMedal"), amtE = document.getElementById("amtEcert");
-  var early = Date.now() < Date.parse("2026-12-21T00:00:00+05:30");
-  var medal = early ? 699 : 899;
+  var medalNow = function () { return window.OP_medalPrice ? window.OP_medalPrice() : 899; };
   var heroB = document.querySelector(".hero .mrow b"), barB = document.querySelector(".sbar b");
   var heroB0 = heroB ? heroB.innerHTML : "", barB0 = barB ? barB.innerHTML : "";
   function reset() {
-    if (heroB) heroB.innerHTML = heroB0;
-    if (barB) barB.innerHTML = barB0;
-    amtM.innerHTML = early ? "₹699<s>₹899</s>" : "₹899";
+    box.classList.remove("ok");
+    if (window.OP_renderPrices) window.OP_renderPrices(); else { if (heroB) heroB.innerHTML = heroB0; if (barB) barB.innerHTML = barB0; amtM.innerHTML = "₹899"; }
     amtE.innerHTML = "₹299";
     box.classList.remove("ok", "bad");
     if (ev.status === "open" && ev.paymentUrl) {
-      document.querySelectorAll(".prices [data-event], .sbar [data-event], .hero-cta[data-event]").forEach(function (a) { a.href = (a.getAttribute("data-plan") === "cert" && ev.certUrl) ? ev.certUrl : ev.paymentUrl; });
+      document.querySelectorAll(".prices [data-event], .sbar [data-event], .hero-cta[data-event], .ubar [data-event]").forEach(function (a) { a.href = (a.getAttribute("data-plan") === "cert" && ev.certUrl) ? ev.certUrl : ev.paymentUrl; });
     }
     try { sessionStorage.removeItem("opCode"); } catch (e) {}
   }
@@ -188,15 +414,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     box.classList.remove("bad"); box.classList.add("ok");
     input.value = code;
-    amtM.innerHTML = "₹" + (medal - 100) + "<s>₹" + medal + "</s>";
     amtE.innerHTML = "₹249<s>₹299</s>";
-    var codePrice = "₹" + (medal - 100) + " <s>₹" + medal + "</s>";
-    if (heroB) heroB.innerHTML = codePrice;
-    if (barB) barB.innerHTML = codePrice;
+    if (window.OP_renderPrices) window.OP_renderPrices();
     msg.innerHTML = "<b>" + code + " applied.</b> ₹100 off medal entries, ₹50 off certificate entries.";
     var url = codes[code];
     if (url) {
-      document.querySelectorAll(".prices [data-event], .sbar [data-event], .hero-cta[data-event]").forEach(function (a) {
+      document.querySelectorAll(".prices [data-event], .sbar [data-event], .hero-cta[data-event], .ubar [data-event]").forEach(function (a) {
         if (/^Register/.test(a.textContent)) a.href = (a.getAttribute("data-plan") === "cert") ? ((ev.certCodes || {})[code] || url) : url;
       });
     }
@@ -205,7 +428,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   btn.addEventListener("click", function () { apply(input.value); });
   input.addEventListener("input", function () {
-    if (!input.value.trim()) { reset(); msg.textContent = "Enter your coupon code for ₹100 off medal entries or ₹50 off certificate entries."; }
+    if (!input.value.trim()) { reset(); msg.textContent = "Enter your code for ₹100 off medal entries or ₹50 off certificate entries."; }
   });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(input.value); } });
   var q = new URLSearchParams(location.search).get("code"), saved = null;
