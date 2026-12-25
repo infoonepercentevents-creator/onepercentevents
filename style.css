@@ -801,3 +801,10 @@ s.pold{opacity:1!important}
 }
 
 .ms-img img{background:#FFE4F0}
+
+/* small phones: keep the Register button inside the bottom bar */
+@media(max-width:380px){
+  body .sbar{gap:6px!important;padding-left:14px!important}
+  body .sbar a.btn.btn{padding:13px 13px!important;font-size:14.5px!important;letter-spacing:0!important}
+  body .sbar b{font-size:16px!important}body .sbar b s.pold{font-size:12px!important}body .sbar em.poff{padding-left:6px!important;padding-right:6px!important}
+}
