@@ -84,12 +84,15 @@ var OFFER = {
   start:          "2026-12-23T00:00:00+05:30", // Christmas price starts showing
   end:            "2026-12-26T23:59:59+05:30", // Christmas price ends (26 Dec, 11:59 PM)
   christmasPrice: 699,                         // medal entry during the offer
-  regularPrice:   899,                         // medal entry after the offer
+  regularPrice:   699,                         // medal entry after the offer (stays ₹699)
   codeDiscount:   100,                         // creator code: ₹100 off medal entries
   runStart:       "2026-12-31T00:00:00+05:30", // the run window opens
   regClose:       "2027-01-09T23:59:59+05:30", // registrations close (Razorpay pages expire)
   runEnd:         "2027-01-14T23:59:59+05:30"  // the run window closes; bar disappears after this
 };
+
+/* Snow effect on the pink sections: true = on, false = off */
+var SNOW = true;
 
 /* Runner names shown under the Register button, one at a time, every 5 seconds.
    First names only, with the distance. Add or remove lines by hand.
@@ -201,6 +204,11 @@ var RUNNERS = [
     }
     var hasBottomBar = !!document.querySelector(".sbar, .mbar");
 
+    /* snow only: hide the Christmas tree and the string of lights in the top bar */
+    var st = document.createElement("style");
+    st.textContent = ".snowonly .ubar-t::before,.snowonly .ubar-in::before,.snowonly .ubar-in::after{display:none!important}.snowonly .ubar{background-image:none!important;animation:none!important;padding-bottom:0!important}";
+    document.head.appendChild(st);
+
     /* top bar */
     var bar = document.createElement("div");
     bar.className = "ubar" + (hasBottomBar ? " ubar-mob-nobtn" : "");
@@ -252,7 +260,9 @@ var RUNNERS = [
         btn.style.display = (p === "closed") ? "none" : "";
       }
       document.querySelectorAll(".xmasbox, [data-xmas-only]").forEach(function (e) { e.hidden = (p !== "xmas"); });
-      document.documentElement.classList.toggle("xmas", p === "xmas");
+      /* Snow stays on until the run window ends. The Christmas tree and lights show only during the Christmas offer. */
+      document.documentElement.classList.toggle("xmas", p === "xmas" || (SNOW && p !== "pre" && p !== "over"));
+      document.documentElement.classList.toggle("snowonly", p !== "xmas");
       var sb = document.getElementById("sbar"); if (sb) sb.style.display = (p === "closed" || p === "over") ? "none" : "";
       if (p !== "xmas" && sbarNote && sbarNote.textContent.indexOf("Ends in") === 0) sbarNote.textContent = onEvent ? "Registrations close 9 Jan" : "New Year Run 2027 · Registrations close 9 Jan";
       if (p !== lastPhase || force) { setH(); lastPhase = p; }
@@ -386,12 +396,12 @@ document.addEventListener("DOMContentLoaded", function () {
   var codes = ev.codes || {};
   var input = document.getElementById("codeInput"), btn = document.getElementById("codeApply"), msg = document.getElementById("codeMsg");
   var amtM = document.getElementById("amtMedal"), amtE = document.getElementById("amtEcert");
-  var medalNow = function () { return window.OP_medalPrice ? window.OP_medalPrice() : 899; };
+  var medalNow = function () { return window.OP_medalPrice ? window.OP_medalPrice() : 699; };
   var heroB = document.querySelector(".hero .mrow b"), barB = document.querySelector(".sbar b");
   var heroB0 = heroB ? heroB.innerHTML : "", barB0 = barB ? barB.innerHTML : "";
   function reset() {
     box.classList.remove("ok");
-    if (window.OP_renderPrices) window.OP_renderPrices(); else { if (heroB) heroB.innerHTML = heroB0; if (barB) barB.innerHTML = barB0; amtM.innerHTML = "₹899"; }
+    if (window.OP_renderPrices) window.OP_renderPrices(); else { if (heroB) heroB.innerHTML = heroB0; if (barB) barB.innerHTML = barB0; amtM.innerHTML = "₹699"; }
     amtE.innerHTML = "₹299";
     box.classList.remove("ok", "bad");
     if (ev.status === "open" && ev.paymentUrl) {
@@ -409,10 +419,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     /* Codes switched off during the Christmas price (their Razorpay page wasn't changed). Add or remove codes here. */
     var OFF_DURING_XMAS = ["SARTHAK100"];
-    if (OFF_DURING_XMAS.indexOf(code) !== -1 && window.OP_xmasOn && window.OP_xmasOn()) {
+    if (OFF_DURING_XMAS.indexOf(code) !== -1 && OFFER.regularPrice < 899) {
       reset(); box.classList.add("bad");
       try { sessionStorage.removeItem("opCode"); } catch (e) {}
-      msg.textContent = "This code isn't valid during the Christmas offer. The Christmas price ₹699 already applies.";
+      msg.textContent = "This code can't be used right now. The current price of ₹699 is already lower.";
       return;
     }
     if (!codes[code]) {
