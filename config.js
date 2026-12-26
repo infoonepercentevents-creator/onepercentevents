@@ -77,7 +77,7 @@ var ONEPERCENT = {
 
 
 /* ============================================================
-   CHRISTMAS OFFER + COUNTDOWN BAR  (edit these lines)
+   PRICE, DATES + COUNTDOWN  (edit these lines)
    All times are India time (IST, +05:30), whatever the visitor's phone says.
    ============================================================ */
 var OFFER = {
@@ -87,12 +87,21 @@ var OFFER = {
   regularPrice:   699,                         // medal entry after the offer (stays ₹699)
   codeDiscount:   100,                         // creator code: ₹100 off medal entries
   runStart:       "2026-12-31T00:00:00+05:30", // the run window opens
-  regClose:       "2027-01-09T23:59:59+05:30", // registrations close (Razorpay pages expire)
+  regClose:       "2027-01-03T23:59:59+05:30", // registrations close: buttons switch to "Registrations closed" by themselves
   runEnd:         "2027-01-14T23:59:59+05:30"  // the run window closes; bar disappears after this
 };
 
+/* After the closing time every Register button turns into "Registrations closed" */
+(function () {
+  var n = Date.now(), live = /(^|\.)onepercentevents\.in$/.test(location.hostname);
+  try { var q = new URLSearchParams(location.search).get("testnow"); if (!live && q && !isNaN(Date.parse(q))) n = Date.parse(q); } catch (e) {}
+  if (n > Date.parse(OFFER.regClose)) ONEPERCENT.events["new-year-run-2027"].status = "closed";
+})();
+
 /* Snow effect on the pink sections: true = on, false = off */
 var SNOW = true;
+/* Firework lines behind the headline: true = on, false = off */
+var FIREWORKS = true;
 
 /* Runner names shown under the Register button, one at a time, every 5 seconds.
    First names only, with the distance. Add or remove lines by hand.
@@ -204,6 +213,18 @@ var RUNNERS = [
     }
     var hasBottomBar = !!document.querySelector(".sbar, .mbar");
 
+    /* firework lines, drawn once behind the headline */
+    var hero = document.querySelector(".hero");
+    if (hero && FIREWORKS && now() < T("2027-01-04T00:00:00+05:30")) {
+      var ns = '<svg class="fw" viewBox="0 0 200 200" aria-hidden="true">', bursts = [["f1", 14], ["f2", 11], ["f3", 16]], out = "";
+      bursts.forEach(function (b) {
+        var r = "";
+        for (var a = 0; a < b[1]; a++) { var th = a / b[1] * 2 * Math.PI, L = a % 2 ? 92 : 74, c = Math.cos(th), s = Math.sin(th); r += '<line pathLength="100" x1="' + (100 + c * 22).toFixed(1) + '" y1="' + (100 + s * 22).toFixed(1) + '" x2="' + (100 + c * L).toFixed(1) + '" y2="' + (100 + s * L).toFixed(1) + '"/>'; }
+        out += ns.replace('"fw"', '"fw ' + b[0] + '"') + r + '</svg>';
+      });
+      hero.insertAdjacentHTML("afterbegin", out);
+    }
+
     /* snow only: hide the Christmas tree and the string of lights in the top bar */
     var st = document.createElement("style");
     st.textContent = ".snowonly .ubar-t::before,.snowonly .ubar-in::before,.snowonly .ubar-in::after{display:none!important}.snowonly .ubar{background-image:none!important;animation:none!important;padding-bottom:0!important}";
@@ -233,7 +254,7 @@ var RUNNERS = [
       if (sbarB) sbarB.innerHTML = html;
       if (amtM) amtM.innerHTML = html;
       document.querySelectorAll("[data-medal-price]").forEach(function (e) { e.innerHTML = html; });
-      notes.forEach(function (n) { if (n !== sbarNote2) n.textContent = x ? "Save ₹" + (reg - OFFER.christmasPrice) + " till 26 Dec" : "Registrations close 9 Jan"; });
+      notes.forEach(function (n) { if (n !== sbarNote2) n.textContent = x ? "Save ₹" + (reg - OFFER.christmasPrice) + " till 26 Dec" : "Registrations close 3 Jan"; });
       if (medalNote) medalNote.textContent = x ? "Christmas price till 26 Dec, 11:59 PM. Then ₹" + reg + "." : note0;
     };
 
@@ -253,18 +274,30 @@ var RUNNERS = [
         }
         else if (p === "soon") {
           var ms = T(OFFER.runStart) - n, days = Math.ceil(ms / 86400000);
-          txt.innerHTML = ms > 86400000 ? 'The run starts in <b>' + days + ' days</b>' : 'The run starts in <b>' + left(ms).replace(/ \d+s$/, "") + '</b>';
+          txt.innerHTML = ms > 86400000 ? 'The door opens in <b>' + days + ' days</b>' : 'The door opens in <b>' + left(ms).replace(/ \d+s$/, "") + '</b>';
         }
-        else if (p === "live") txt.innerHTML = 'The run is live. <b>Register before 9 Jan.</b>';
+        else if (p === "live") {
+          var J1 = T("2027-01-01T00:00:00+05:30"), J2 = T("2027-01-02T00:00:00+05:30"), J3 = T("2027-01-03T00:00:00+05:30");
+          txt.innerHTML = n < J1 ? 'Last day of 2026. <b>The door is open.</b>' : n < J2 ? 'Happy New Year. <b>Day 1. Go finish.</b>' : n < J3 ? 'The run is live. <b>Register by 3 Jan.</b>' : '<b>Last day to register.</b> Closes 11:59 PM';
+        }
         else if (p === "closed") txt.innerHTML = 'The run is live. Finish your run by <b>14 Jan</b>.';
         btn.style.display = (p === "closed") ? "none" : "";
       }
-      document.querySelectorAll(".xmasbox, [data-xmas-only]").forEach(function (e) { e.hidden = (p !== "xmas"); });
+      var openNow = p === "soon" || p === "live";
+      document.querySelectorAll(".nybox").forEach(function (e) { e.hidden = !openNow; });
+      if (openNow) {
+        var q = Math.max(0, Math.floor((T(OFFER.regClose) - n) / 1000)), cd = { d: Math.floor(q / 86400), h: pad(Math.floor(q % 86400 / 3600)), m: pad(Math.floor(q % 3600 / 60)), s: pad(q % 60) };
+        document.querySelectorAll("[data-cd]").forEach(function (e) { e.textContent = cd[e.getAttribute("data-cd")]; });
+      }
+      if (p === "closed" || p === "over") {
+        document.querySelectorAll("[data-close-note]").forEach(function (e) { e.textContent = p === "closed" ? "Registrations are closed. Registered runners can finish any day up to 14 January." : "This challenge is over. Follow us for the next one."; });
+        notes.forEach(function (e) { e.textContent = "Registrations closed"; }); if (medalNote) medalNote.textContent = "Registrations closed on 3 January.";
+      }
       /* Snow stays on until the run window ends. The Christmas tree and lights show only during the Christmas offer. */
       document.documentElement.classList.toggle("xmas", p === "xmas" || (SNOW && p !== "pre" && p !== "over"));
       document.documentElement.classList.toggle("snowonly", p !== "xmas");
-      var sb = document.getElementById("sbar"); if (sb) sb.style.display = (p === "closed" || p === "over") ? "none" : "";
-      if (p !== "xmas" && sbarNote && sbarNote.textContent.indexOf("Ends in") === 0) sbarNote.textContent = onEvent ? "Registrations close 9 Jan" : "New Year Run 2027 · Registrations close 9 Jan";
+      var sb = document.getElementById("sbar"); if (sb) sb.classList.toggle("off", p === "closed" || p === "over"); if (sb) document.body.classList.toggle("has-sbar", p !== "closed" && p !== "over");
+      if (p !== "xmas" && sbarNote && sbarNote.textContent.indexOf("Ends in") === 0) sbarNote.textContent = "Registrations close 3 Jan";
       if (p !== lastPhase || force) { setH(); lastPhase = p; }
       if (x !== lastX || force) { lastX = x; window.OP_renderPrices(); }
     };
@@ -305,7 +338,7 @@ var RUNNERS = [
       var tp = document.createElement("div");
       tp.className = "op-test";
       tp.innerHTML = '<b class="op-tg">Test clock ▾</b><div class="op-bs">' +
-        ['Real time|', '24 Dec 10:00 am|2026-12-24T10:00:00+05:30', '26 Dec 11:59:40 pm|2026-12-26T23:59:40+05:30', '28 Dec|2026-12-28T12:00:00+05:30', '30 Dec 9 pm|2026-12-30T21:00:00+05:30', '2 Jan|2027-01-02T12:00:00+05:30', '11 Jan|2027-01-11T12:00:00+05:30', '15 Jan|2027-01-15T12:00:00+05:30']
+        ['Real time|', '30 Dec 9 pm|2026-12-30T21:00:00+05:30', '31 Dec|2026-12-31T12:00:00+05:30', '1 Jan|2027-01-01T09:00:00+05:30', '3 Jan (last day)|2027-01-03T20:00:00+05:30', '4 Jan (closed)|2027-01-04T10:00:00+05:30']
           .map(function (o) { var a = o.split("|"); return '<button type="button" data-t="' + a[1] + '">' + a[0] + '</button>'; }).join("") + '</div>';
       document.body.appendChild(tp);
       tp.addEventListener("click", function (e) { if (e.target.closest(".op-tg")) { tp.classList.toggle("open"); return; } var b = e.target.closest("button"); if (b) { window.OP_setTestNow(b.getAttribute("data-t")); tp.querySelectorAll("button").forEach(function (x) { x.classList.toggle("sel", x === b); }); } });
