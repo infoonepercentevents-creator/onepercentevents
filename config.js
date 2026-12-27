@@ -21,7 +21,8 @@ var ONEPERCENT = {
     { name: "Gaurav Sharma", handle: "gauravrunning_", code: "GAURAV100", bio: "", photo: "gaurav.jpg", show: true },
     { name: "Rajath R Pai", handle: "Oddlypaiii", code: "PAI100", bio: "", photo: "rajath.jpg", show: true },
     { name: "Amit Kumar", handle: "amittfits", code: "AMIT100", bio: "", photo: "amit.jpg", show: true },
-    { name: "Shiva Bisht", handle: "shivabisht_", code: "SHIVA100", bio: "", photo: "shiva.jpg", show: true }
+    { name: "Shiva Bisht", handle: "shivabisht_", code: "SHIVA100", bio: "", photo: "shiva.jpg", show: true },
+    { name: "Anand Kumar", handle: "trainfuelrecover", code: "TFR100", bio: "", photo: "", show: true }
   ],
 
   /* One block per event. The name in quotes must match the event page. */
@@ -54,7 +55,8 @@ var ONEPERCENT = {
         "GAURAV100": "https://rzp.io/rzp/nyr27-gaurav100-medal",
         "PAI100": "https://rzp.io/rzp/nyr27-pai100-medal",
         "AMIT100": "https://rzp.io/rzp/nyr27-amit100-medal",
-        "SHIVA100": "https://rzp.io/rzp/nyr27-shiva100-medal"
+        "SHIVA100": "https://rzp.io/rzp/nyr27-shiva100-medal",
+        "TFR100": "https://rzp.io/rzp/nyr27-tfr100"
         // Add more like this once a creator's Razorpay page is live:
       },
       // Certificate-only pages for codes (the "Certificate only" button uses these; codes not listed here use the page above):
@@ -89,6 +91,14 @@ var OFFER = {
   runStart:       "2026-12-31T00:00:00+05:30", // the run window opens
   regClose:       "2027-01-03T23:59:59+05:30", // registrations close: buttons switch to "Registrations closed" by themselves
   runEnd:         "2027-01-14T23:59:59+05:30"  // the run window closes; bar disappears after this
+};
+
+/* NEW YEAR DEAL (gift + countdown). It shows by itself until "end", then the site goes back to the
+   normal "Registrations close 3 Jan" countdown. To switch it off early, change on: true to on: false. */
+var DEAL = {
+  on:    true,
+  start: "2026-12-27T00:00:00+05:30",
+  end:   "2027-01-01T23:59:59+05:30"   // last moment to finish a run and get the surprise gift
 };
 
 /* After the closing time every Register button turns into "Registrations closed" */
@@ -186,6 +196,7 @@ var RUNNERS = [
   function xmasOn() { var n = now(); return n >= T(OFFER.start) && n <= T(OFFER.end); }
   window.OP_medalPrice = function () { return xmasOn() ? OFFER.christmasPrice : OFFER.regularPrice; };
   window.OP_xmasOn = xmasOn;
+  function dealOn() { var n = now(); return DEAL.on && n >= T(DEAL.start) && n <= T(DEAL.end) && !xmasOn(); }
   function phase() {
     var n = now();
     if (n < T(OFFER.start)) return "pre";
@@ -254,10 +265,27 @@ var RUNNERS = [
       if (sbarB) sbarB.innerHTML = html;
       if (amtM) amtM.innerHTML = html;
       document.querySelectorAll("[data-medal-price]").forEach(function (e) { e.innerHTML = html; });
-      notes.forEach(function (n) { if (n !== sbarNote2) n.textContent = x ? "Save ₹" + (reg - OFFER.christmasPrice) + " till 26 Dec" : "Registrations close 3 Jan"; });
+      notes.forEach(function (n) { if (n !== sbarNote2) n.textContent = x ? "Save ₹" + (reg - OFFER.christmasPrice) + " till 26 Dec" : dealOn() ? "+ surprise gift till 1 Jan" : "Registrations close 3 Jan"; });
       if (medalNote) medalNote.textContent = x ? "Christmas price till 26 Dec, 11:59 PM. Then ₹" + reg + "." : note0;
     };
 
+
+    /* New Year Deal: box, price line and phone button */
+    var GIFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9c-2-4.500-6.500-4.500-6.500-1.700S9.500 9 12 9zm0 0c2-4.500 6.500-4.500 6.500-1.700S14.500 9 12 9z" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+    var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var boxes = document.querySelectorAll(".nybox"), box0 = [], lastDeal = null;
+    boxes.forEach(function (e) { box0.push(e.innerHTML); });
+    function renderDeal(on) {
+      document.documentElement.classList.toggle("dealon", on);
+      boxes.forEach(function (e, i) {
+        e.innerHTML = !on ? box0[i] :
+          '<p class="xm-h"><span class="xm-save">New Year Deal</span> ends in</p>' +
+          '<div class="xm-cd"><div><b data-cd="d">0</b><span>days</span></div><div><b data-cd="h">00</b><span>hrs</span></div><div><b data-cd="m">00</b><span>min</span></div><div><b data-cd="s">00</b><span>sec</span></div></div>' +
+          '<ul class="deal-l"><li class="g">' + GIFT + '<span><b>Surprise gift</b> when you finish on 31\u00a0Dec or 1\u00a0Jan</span></li><li>' + TICK + '<span>Finisher medal, delivered to your home</span></li><li>' + TICK + '<span>Certificate with your name and time</span></li></ul>' +
+          '<p class="deal-p"><b data-medal-price>₹' + (window.OP_medalPrice()) + '</b> for everything</p>' +
+          '<p class="xm-f"><span class="dl-l">From 2 January the price is the same, but the gift is gone. Registrations close 3 January.</span><span class="dl-s">From 2 January: same price, no gift.</span></p>';
+      });
+    }
 
     var lastPhase = null, lastX = null, sbarNote = document.querySelector(".sbar .pnote");
     window.OP_tick = function (force) {
@@ -281,12 +309,17 @@ var RUNNERS = [
           txt.innerHTML = n < J1 ? 'Last day of 2026. <b>The door is open.</b>' : n < J2 ? 'Happy New Year. <b>Day 1. Go finish.</b>' : n < J3 ? 'The run is live. <b>Register by 3 Jan.</b>' : '<b>Last day to register.</b> Closes 11:59 PM';
         }
         else if (p === "closed") txt.innerHTML = 'The run is live. Finish your run by <b>14 Jan</b>.';
+        if (dealOn() && (p === "soon" || p === "live")) {
+          var dl = left(T(DEAL.end) - n);
+          txt.innerHTML = '<span class="ub-l">New Year Deal: surprise gift with your medal. Ends in </span><span class="ub-s">New Year Deal ends in </span><b class="cd">' + dl + '</b>';
+        }
         btn.style.display = (p === "closed") ? "none" : "";
       }
-      var openNow = p === "soon" || p === "live";
+      var openNow = p === "soon" || p === "live", dOn = dealOn() && openNow;
+      if (dOn !== lastDeal) { lastDeal = dOn; renderDeal(dOn); window.OP_renderPrices(); setH(); }
       document.querySelectorAll(".nybox").forEach(function (e) { e.hidden = !openNow; });
       if (openNow) {
-        var q = Math.max(0, Math.floor((T(OFFER.regClose) - n) / 1000)), cd = { d: Math.floor(q / 86400), h: pad(Math.floor(q % 86400 / 3600)), m: pad(Math.floor(q % 3600 / 60)), s: pad(q % 60) };
+        var q = Math.max(0, Math.floor((T(dOn ? DEAL.end : OFFER.regClose) - n) / 1000)), cd = { d: Math.floor(q / 86400), h: pad(Math.floor(q % 86400 / 3600)), m: pad(Math.floor(q % 3600 / 60)), s: pad(q % 60) };
         document.querySelectorAll("[data-cd]").forEach(function (e) { e.textContent = cd[e.getAttribute("data-cd")]; });
       }
       if (p === "closed" || p === "over") {
@@ -297,6 +330,8 @@ var RUNNERS = [
       document.documentElement.classList.toggle("xmas", p === "xmas" || (SNOW && p !== "pre" && p !== "over"));
       document.documentElement.classList.toggle("snowonly", p !== "xmas");
       var sb = document.getElementById("sbar"); if (sb) sb.classList.toggle("off", p === "closed" || p === "over"); if (sb) document.body.classList.toggle("has-sbar", p !== "closed" && p !== "over");
+      if (dOn && sbarNote) sbarNote.textContent = "Gift ends in " + left(T(DEAL.end) - n).replace(/ \d+s$/, "");
+      else if (openNow && sbarNote && sbarNote.textContent.indexOf("Gift ends") === 0) sbarNote.textContent = "Registrations close 3 Jan";
       if (p !== "xmas" && sbarNote && sbarNote.textContent.indexOf("Ends in") === 0) sbarNote.textContent = "Registrations close 3 Jan";
       if (p !== lastPhase || force) { setH(); lastPhase = p; }
       if (x !== lastX || force) { lastX = x; window.OP_renderPrices(); }
@@ -338,7 +373,7 @@ var RUNNERS = [
       var tp = document.createElement("div");
       tp.className = "op-test";
       tp.innerHTML = '<b class="op-tg">Test clock ▾</b><div class="op-bs">' +
-        ['Real time|', '30 Dec 9 pm|2026-12-30T21:00:00+05:30', '31 Dec|2026-12-31T12:00:00+05:30', '1 Jan|2027-01-01T09:00:00+05:30', '3 Jan (last day)|2027-01-03T20:00:00+05:30', '4 Jan (closed)|2027-01-04T10:00:00+05:30']
+        ['Real time|', '30 Dec 9 pm|2026-12-30T21:00:00+05:30', '31 Dec|2026-12-31T12:00:00+05:30', '1 Jan 10 pm (deal ending)|2027-01-01T22:00:00+05:30', '2 Jan (deal over)|2027-01-02T10:00:00+05:30', '3 Jan (last day)|2027-01-03T20:00:00+05:30', '4 Jan (closed)|2027-01-04T10:00:00+05:30']
           .map(function (o) { var a = o.split("|"); return '<button type="button" data-t="' + a[1] + '">' + a[0] + '</button>'; }).join("") + '</div>';
       document.body.appendChild(tp);
       tp.addEventListener("click", function (e) { if (e.target.closest(".op-tg")) { tp.classList.toggle("open"); return; } var b = e.target.closest("button"); if (b) { window.OP_setTestNow(b.getAttribute("data-t")); tp.querySelectorAll("button").forEach(function (x) { x.classList.toggle("sel", x === b); }); } });
