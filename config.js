@@ -70,7 +70,7 @@ var ONEPERCENT = {
       // Run submission form link, added before 31 Dec:
       submitRunUrl: "",
       // WhatsApp community invite link (shown on the thank-you page after payment):
-      communityUrl: "https://chat.whatsapp.com/Hkaf6NHApOr8s38bfGt970"
+      communityUrl: "https://chat.whatsapp.com/K4EFBI8ShYrJo9ff3ziJRL"
     }
     /* To add an event, copy the block above, put a comma after the
        previous block's closing brace, and change the name and links. */
