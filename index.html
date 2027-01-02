@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
-<script src="config.js?v=32"></script>
+<link rel="stylesheet" href="style.css?v=43">
+<script src="config.js?v=43"></script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -83,7 +83,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <span class="status">New Year Run 2027</span>
       <h1>Start <span class="yr" role="text" aria-label="2027"><span aria-hidden="true">2<svg viewBox="0 0 100 100"><path class="yring" d="M59.4 15.3 A36 36 0 1 1 40.6 15.3" fill="none" stroke="currentColor" stroke-width="20" pathLength="100"/><circle class="ydot" cx="50" cy="12.5" r="7.5" fill="#C6FF00"/></svg><b class="z">0</b>2<i>7</i></span></span><br>with a finish.</h1>
       <div class="hoffer">
-        <a class="ho-top" href="new-year-run-2027.html"><img src="medal-pair.jpg" alt="New Year Run 2027 finisher medal" width="96" height="96"><span><small>Run any day, 31 Dec – 14 Jan</small><b data-medal-price>₹699</b><em class="ho-sub">Medal + e-certificate, delivered home</em></span></a>
+        <a class="ho-top" href="new-year-run-2027.html"><img src="medal-pair.jpg" alt="New Year Run 2027 finisher medal" width="96" height="96"><span><small>Walk or run any day till 14 Jan</small><b data-medal-price><span class="pnew">₹699</span><s class="pold">₹899</s><em class="poff">₹200 OFF</em></b><em class="ho-sub">Medal + e-certificate, delivered home</em></span></a>
         <p class="runline" hidden aria-live="polite"></p>
         <div class="xmasbox nybox" hidden>
           <p class="xm-h"><span class="xm-save">3 Jan</span> Registrations close in</p>
@@ -91,7 +91,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         </div>
         <div class="ho-act"><a class="btn ho-btn" data-event="new-year-run-2027" href="new-year-run-2027.html">Register now</a><a class="ho-more" href="new-year-run-2027.html">See full details</a></div>
       </div>
-      <p class="lead">99% start. 1% finish. Everyone makes a promise on 1 January. Make yours a finish line: walk or run 3K to 42K, anywhere in India, and clear Level 1.</p>
+      <p class="lead">99% start. 1% finish. Everyone made a promise on 1 January. Make yours a finish line: walk or run 3K to 42K, anywhere in India, and clear Level 1.</p>
       <div class="actions">
         <a class="btn btn-white hide-mob" href="new-year-run-2027.html">See the current challenge</a>
         <a class="btn btn-lime" href="#circles" data-join>Join our community</a>
@@ -101,15 +101,14 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   </div>
 </section>
 
-<section class="runwall" id="runners" hidden>
+<section class="wall" id="wall">
   <div class="wrap">
-    <p class="rw-eyebrow">Already in</p>
-    <h2>Runners from across India have signed up.<br><span>Your name belongs on this list.</span></h2>
-  </div>
-  <div class="rw-rows"><div class="rw-track" id="rwA"></div><div class="rw-track rw-rev" id="rwB"></div></div>
-  <div class="wrap rw-foot">
-    <p>They've already committed to finishing before 14 January. The 99% will wait for 1 January.</p>
-    <a class="btn rw-btn" data-event="new-year-run-2027" href="#levels">Join them</a>
+    <p class="wl-eyebrow">The 1% Wall · Level 1</p>
+    <h2>They've finished.<br><span>Your name goes here next.</span></h2>
+    <p class="wl-lead" data-close-note>Register by 3 January, walk or run any day till 14 January, and your name joins theirs.</p>
+    <a class="wl-slot" data-event="new-year-run-2027" href="#levels">Register now</a>
+    <div class="wl-box"><div id="wallNames"></div></div>
+    <button type="button" class="wl-more" id="wallMore" aria-expanded="false" aria-controls="wallNames">See every name</button>
   </div>
 </section>
 
@@ -124,7 +123,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <li><b>Back:</b> One Percent Events · Level 1 of 5</li>
         <li>Only finishers get it. Delivered to your door.</li>
       </ul>
-      <p class="ms-price"><span data-medal-price>₹699</span></p>
+      <p class="ms-price"><span data-medal-price><span class="pnew">₹699</span><s class="pold">₹899</s><em class="poff">₹200 OFF</em></span></p>
       <a class="btn ms-btn" data-event="new-year-run-2027" href="#levels">Register now</a>
       <p class="ms-note">Medal design. Medals start shipping 22 Jan.</p>
     </div>
@@ -141,8 +140,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <h3>New Year Run 2027</h3>
         <p class="when">31 Dec 2026 – 14 Jan 2027</p>
         <p>Walk or run 3K to 42K, anywhere in India. Finish it to clear Level 1, earn your Member ID and join the members' circle.</p>
-        <p class="xo-card"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><rect x="3" y="9" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 13h18M12 9v12" stroke="currentColor" stroke-width="2"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Crossover bonus</b> · Medal entries who finish their run on 31 Dec or 1 Jan unlock a surprise gift.</span></p>
-        <p class="from">Medal entry <b data-medal-price>₹699</b></p>
+        <p class="from">Medal entry <b data-medal-price><span class="pnew">₹699</span><s class="pold">₹899</s><em class="poff">₹200 OFF</em></b></p>
         <a class="btn l1-btn" href="new-year-run-2027.html">Join the challenge →</a>
       </div>
       <div class="rung locked"><span class="lv">Level 2</span><span class="lockic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><h3>Locked</h3><p>Unlocks for Level 1 finishers.</p></div>
@@ -296,7 +294,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!m.hidden) close(); });
 })();
 </script>
-<div class="sbar on" id="sbar"><div><b data-medal-price>₹699</b><span class="pnote">New Year Run 2027 · Level 1</span></div><a class="btn" data-event="new-year-run-2027" href="new-year-run-2027.html">Register now</a></div>
+<div class="sbar on" id="sbar"><div><b data-medal-price><span class="pnew">₹699</span><s class="pold">₹899</s><em class="poff">₹200 OFF</em></b><span class="pnote">New Year Run 2027 · Level 1</span></div><a class="btn" data-event="new-year-run-2027" href="new-year-run-2027.html">Register now</a></div>
 <script>(function(){if(document.getElementById("sbar"))document.body.classList.add("has-sbar");})();</script>
 </body>
 </html>
